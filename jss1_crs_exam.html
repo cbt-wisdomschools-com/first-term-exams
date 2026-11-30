@@ -624,7 +624,7 @@
         </div>
        
         <div class="exam-info">
-            Exam: <span id="examInfo" style="color: lime;">  CHRISTIAN RELIGIOUS STUDIES JSS1 - JSS1 (FIRST TERM)</span>
+            Exam: <span id="examInfo" style="color: lime;">  CHRISTIAN RELIGIOUS STUDIES JSS1 (FIRST TERM)</span>
         </div>
        
         <div id="timer"></div>
@@ -690,7 +690,7 @@
         <p id="unansweredLabel">Unanswered: 5/5</p>
     </div>
              <div class="marquee-container">
-        <span class="marquee-text"> CHRISTIAN RELIGIOUS STUDIES JSS1  FOR FIRST TERM EXAMINATIONS 2026/2027 ACADEMIC SESSION </span>
+        <span class="marquee-text"> CHRISTIAN RELIGIOUS STUDIES JSS1  FOR FIRST  TERM EXAMINATIONS 2026/2027 ACADEMIC SESSION  </span>
     </div>
    
     <div class="windows-activate">
@@ -700,394 +700,397 @@
 
     <script>
            // Get stored username and image from sessionStorage
-       
             
     
         // ================== STATIC QUESTIONS DATA ==================
-   const staticObjectivesQuestions = [
+  const staticObjectivesQuestions = [
+
   {
-          "id": 1,
-          "question": "God created the earth and the things in it in _____ days.",
-          "options": {
-            "A": "150",
-            "B": "7",
-            "C": "6",
-            "D": "1"
-          },
-          "answer": "C",
-          "image": null
-        },
-        {
-          "id": 2,
-          "question": "Who said, \"Let there be light\"?",
-          "options": {
-            "A": "God Almighty",
-            "B": "Angel Michael",
-            "C": "Light himself",
-            "D": "Adam and Eve"
-          },
-          "answer": "A",
-          "image": null
-        },
-        {
-          "id": 3,
-          "question": "On the third day, God created",
-          "options": {
-            "A": "sun, moon, stars",
-            "B": "animals, birds, fishes",
-            "C": "land, seas and vegetables",
-            "D": "motorbikes, iphone, space shuttle, ships"
-          },
-          "answer": "C",
-          "image": null
-        },
-        {
-          "id": 4,
-          "question": "\"ADAM\" means",
-          "options": {
-            "A": "omo adamo",
-            "B": "garden man",
-            "C": "Eden",
-            "D": "man taken from the dust"
-          },
-          "answer": "D",
-          "image": null
-        },
-        {
-          "id": 5,
-          "question": "The following are reasons God created human beings except",
-          "options": {
-            "A": "to know him and worship him",
-            "B": "to serve him",
-            "C": "to become farmers",
-            "D": "to represent God on earth and continue the work of creation"
-          },
-          "answer": "C",
-          "image": null
-        },
-        {
-          "id": 6,
-          "question": "The first marriage was conducted by God in _____",
-          "options": {
-            "A": "PLFM church Egbewa",
-            "B": "garden of Emmanuel",
-            "C": "Winners' Chapel International Otta",
-            "D": "Garden of Eden"
-          },
-          "answer": "D",
-          "image": null
-        },
-        {
-          "id": 7,
-          "question": "_____ is a function of marriage.",
-          "options": {
-            "A": "sporting activity",
-            "B": "commercial and industrial manufacturing purpose",
-            "C": "procreation",
-            "D": "quarrel and fighting"
-          },
-          "answer": "C",
-          "image": null
-        },
-        {
-          "id": 8,
-          "question": "The Christian marriage is performed in the _____ by _____",
-          "options": {
-            "A": "garden of Eden, angel",
-            "B": "synagogue, rabbis",
-            "C": "hallowed chambers, senators",
-            "D": "church sanctuary, pastors"
-          },
-          "answer": "D",
-          "image": null
-        },
-        {
-          "id": 9,
-          "question": "Islamic marriage is carried out by _____ in _____",
-          "options": {
-            "A": "mosque, reverend",
-            "B": "mosque, imam",
-            "C": "imam, mosque",
-            "D": "judge, courthouse"
-          },
-          "answer": "C",
-          "image": null
-        },
-        {
-          "id": 10,
-          "question": "The marriage between a man and another man, a woman and another woman does not _____",
-          "options": {
-            "A": "fulfil the purpose of God for marriage",
-            "B": "receive NAFDAC certification",
-            "C": "receive the approval of the presidency",
-            "D": "contradict the 1999 constitution of Nigeria"
-          },
-          "answer": "A",
-          "image": null
-        },
-        {
-          "id": 11,
-          "question": "The first account of man's disobedience was done by _____",
-          "options": {
-            "A": "Romeo and Juliet",
-            "B": "Cupid and Caroline",
-            "C": "Adam and Eve",
-            "D": "David and Bathsheba"
-          },
-          "answer": "C",
-          "image": null
-        },
-        {
-          "id": 12,
-          "question": "The following are consequences of Adam and Eve's disobedience except",
-          "options": {
-            "A": "love, care and pampering by God",
-            "B": "punishment",
-            "C": "fear and guilt",
-            "D": "shame, separation and death"
-          },
-          "answer": "A",
-          "image": null
-        },
-        {
-          "id": 13,
-          "question": "Common and usual acts of disobedience by students are these except",
-          "options": {
-            "A": "examination malpractices",
-            "B": "lateness to school, absenteeism and truancy",
-            "C": "disrespect to teachers and indecent dressing",
-            "D": "comportment, neatness and respect for teachers"
-          },
-          "answer": "D",
-          "image": null
-        },
-        {
-          "id": 14,
-          "question": "Disobeying traffic light can cause",
-          "options": {
-            "A": "rumour mongering",
-            "B": "accident, loss of lives and damage to property",
-            "C": "show of power and muscle threats",
-            "D": "constant disruption of electricity current"
-          },
-          "answer": "B",
-          "image": null
-        },
-        {
-          "id": 15,
-          "question": "Same sex marriage means",
-          "options": {
-            "A": "a marriage between two sexual partners",
-            "B": "a marriage between man and woman",
-            "C": "a marriage of inconvenience",
-            "D": "a marriage between a man and another man, a woman and another woman"
-          },
-          "answer": "D",
-          "image": null
-        },
-        {
-          "id": 16,
-          "question": "In traditional marriage, the _____ is paid by the groom or the groom's parents to the bride's parents.",
-          "options": {
-            "A": "national debt",
-            "B": "national cake",
-            "C": "wedding cake",
-            "D": "dowry (bride's price)"
-          },
-          "answer": "D",
-          "image": null
-        },
-        {
-          "id": 17,
-          "question": "When someone has multiple sex partners with which he or she has serial sex, he or she can contract _____",
-          "options": {
-            "A": "contract to tar Lagos-Ibadan and Lokoja-Abaji-Abuja highway",
-            "B": "peace",
-            "C": "polygamiousness",
-            "D": "HIV/AIDS and STIs"
-          },
-          "answer": "D",
-          "image": null
-        },
-        {
-          "id": 18,
-          "question": "_____ is the act of being sorry for the wrong one has done and deciding not to do them again.",
-          "options": {
-            "A": "refreshment",
-            "B": "repentance",
-            "C": "acceptance",
-            "D": "abundance"
-          },
-          "answer": "B",
-          "image": null
-        },
-        {
-          "id": 19,
-          "question": "One of the following is not a curse God put on the serpent",
-          "options": {
-            "A": "you shall crawl upon the serpent",
-            "B": "God put enmity between the seed of the woman and the serpent",
-            "C": "you shall eat dust for the rest of your life",
-            "D": "you shall live in hotel suite forever"
-          },
-          "answer": "D",
-          "image": null
-        },
-        {
-          "id": 20,
-          "question": "One of the following sets is not a set of people who disobeyed God",
-          "options": {
-            "A": "Cain, Pharaoh, Achan and Han",
-            "B": "King Saul, Absalom and Amnon",
-            "C": "King Ahab, Judas and Nebuchadnezzar",
-            "D": "Samuel, Enoch, Daniel and Esther"
-          },
-          "answer": "D",
-          "image": null
-        },
-        {
-          "id": 21,
-          "question": "God created _____ on the fourth day",
-          "options": {
-            "A": "land",
-            "B": "firmament",
-            "C": "water",
-            "D": "heavenly bodies"
-          },
-          "answer": "D",
-          "image": null
-        },
-        {
-          "id": 22,
-          "question": "God created Eve because Adam was",
-          "options": {
-            "A": "lonely",
-            "B": "demanding",
-            "C": "friendly",
-            "D": "complaining and murmuring"
-          },
-          "answer": "A",
-          "image": null
-        },
-        {
-          "id": 23,
-          "question": "The cities God destroyed due to the sin of marrying people of the same gender were",
-          "options": {
-            "A": "Bethany and Galilee",
-            "B": "Sodom and Gomorrah",
-            "C": "Sodom and Galilee",
-            "D": "Gomorrah and Egypt"
-          },
-          "answer": "B",
-          "image": null
-        },
-        {
-          "id": 24,
-          "question": "God _____ gay marriage.",
-          "options": {
-            "A": "despises",
-            "B": "despises",
-            "C": "fancy",
-            "D": "favours"
-          },
-          "answer": "A",
-          "image": null
-        },
-        {
-          "id": 25,
-          "question": "Failure to do what we are instructed to do is called",
-          "options": {
-            "A": "compliance",
-            "B": "disobedience",
-            "C": "submission",
-            "D": "conformity"
-          },
-          "answer": "B",
-          "image": null
-        },
-        {
-          "id": 26,
-          "question": "The biblical account of the first act of human disobedience is written in",
-          "options": {
-            "A": "Genesis 30:1–19",
-            "B": "Genesis 3:1–19",
-            "C": "1 Peter 2:9",
-            "D": "Matthew 5:2–9"
-          },
-          "answer": "B",
-          "image": null
-        },
-        {
-          "id": 27,
-          "question": "One of these is not a consequence of disobedience by a student",
-          "options": {
-            "A": "expulsion from school",
-            "B": "poor academic performance",
-            "C": "public disgrace",
-            "D": "commendation by the teachers"
-          },
-          "answer": "D",
-          "image": null
-        },
-        {
-          "id": 28,
-          "question": "The following are offences that constitute disobedience to national laws except",
-          "options": {
-            "A": "bribery",
-            "B": "kidnapping",
-            "C": "abiding with rules",
-            "D": "destruction of government property"
-          },
-          "answer": "C",
-          "image": null
-        },
-        {
-          "id": 29,
-          "question": "The enactment of law by the government means the citizens must _____ it",
-          "options": {
-            "A": "disobey",
-            "B": "disrespect",
-            "C": "disregard",
-            "D": "obey"
-          },
-          "answer": "D",
-          "image": null
-        },
-        {
-          "id": 30,
-          "question": "Did God collect money for anything he created or put price on them?",
-          "options": {
-            "A": "yes",
-            "B": "no",
-            "C": "I don't know",
-            "D": "honestly, God did"
-          },
-          "answer": "B",
-          "image": null
-        }
-];
+    "id": 1,
+    "question": "God created the earth and the things in it in _____ days.",
+    "options": {
+      "A": "150",
+      "B": "7",
+      "C": "6",
+      "D": "1"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 2,
+    "question": "Who said, \"Let there be light\"?",
+    "options": {
+      "A": "God Almighty",
+      "B": "Angel Michael",
+      "C": "Light himself",
+      "D": "Adam and Eve"
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 3,
+    "question": "On the third day, God created",
+    "options": {
+      "A": "sun, moon, stars",
+      "B": "animals, birds, fishes",
+      "C": "land, seas and vegetables",
+      "D": "motorbikes, iphone, space shuttle, ships"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 4,
+    "question": "\"ADAM\" means",
+    "options": {
+      "A": "omo adamo",
+      "B": "garden man",
+      "C": "Eden",
+      "D": "man taken from the dust"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 5,
+    "question": "The following are reasons God created human beings except",
+    "options": {
+      "A": "to know him and worship him",
+      "B": "to serve him",
+      "C": "to become farmers",
+      "D": "to represent God on earth and continue the work of creation"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 6,
+    "question": "The first marriage was conducted by God in _____",
+    "options": {
+      "A": "PLFM church Egbewa",
+      "B": "garden of Emmanuel",
+      "C": "Winners' Chapel International Otta",
+      "D": "Garden of Eden"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 7,
+    "question": "_____ is a function of marriage.",
+    "options": {
+      "A": "sporting activity",
+      "B": "commercial and industrial manufacturing purpose",
+      "C": "procreation",
+      "D": "quarrel and fighting"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 8,
+    "question": "The Christian marriage is performed in the _____ by _____",
+    "options": {
+      "A": "garden of Eden, angel",
+      "B": "synagogue, rabbis",
+      "C": "hallowed chambers, senators",
+      "D": "church sanctuary, pastors"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 9,
+    "question": "Islamic marriage is carried out by _____ in _____",
+    "options": {
+      "A": "mosque, reverend",
+      "B": "mosque, imam",
+      "C": "imam, mosque",
+      "D": "judge, courthouse"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 10,
+    "question": "The marriage between a man and another man, a woman and another woman does not _____",
+    "options": {
+      "A": "fulfil the purpose of God for marriage",
+      "B": "receive NAFDAC certification",
+      "C": "receive the approval of the presidency",
+      "D": "contradict the 1999 constitution of Nigeria"
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 11,
+    "question": "The first account of man's disobedience was done by _____",
+    "options": {
+      "A": "Romeo and Juliet",
+      "B": "Cupid and Caroline",
+      "C": "Adam and Eve",
+      "D": "David and Bathsheba"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 12,
+    "question": "The following are consequences of Adam and Eve's disobedience except",
+    "options": {
+      "A": "love, care and pampering by God",
+      "B": "punishment",
+      "C": "fear and guilt",
+      "D": "shame, separation and death"
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 13,
+    "question": "Common and usual acts of disobedience by students are these except",
+    "options": {
+      "A": "examination malpractices",
+      "B": "lateness to school, absenteeism and truancy",
+      "C": "disrespect to teachers and indecent dressing",
+      "D": "comportment, neatness and respect for teachers"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 14,
+    "question": "Disobeying traffic light can cause",
+    "options": {
+      "A": "rumour mongering",
+      "B": "accident, loss of lives and damage to property",
+      "C": "show of power and muscle threats",
+      "D": "constant disruption of electricity current"
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 15,
+    "question": "Same sex marriage means",
+    "options": {
+      "A": "a marriage between two sexual partners",
+      "B": "a marriage between man and woman",
+      "C": "a marriage of inconvenience",
+      "D": "a marriage between a man and another man, a woman and another woman"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 16,
+    "question": "In traditional marriage, the _____ is paid by the groom or the groom's parents to the bride's parents.",
+    "options": {
+      "A": "national debt",
+      "B": "national cake",
+      "C": "wedding cake",
+      "D": "dowry (bride's price)"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 17,
+    "question": "When someone has multiple sex partners with which he or she has serial sex, he or she can contract _____",
+    "options": {
+      "A": "contract to tar Lagos-Ibadan and Lokoja-Abaji-Abuja highway",
+      "B": "peace",
+      "C": "polygamiousness",
+      "D": "HIV/AIDS and STIs"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 18,
+    "question": "_____ is the act of being sorry for the wrong one has done and deciding not to do them again.",
+    "options": {
+      "A": "refreshment",
+      "B": "repentance",
+      "C": "acceptance",
+      "D": "abundance"
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 19,
+    "question": "One of the following is not a curse God put on the serpent",
+    "options": {
+      "A": "you shall crawl upon the serpent",
+      "B": "God put enmity between the seed of the woman and the serpent",
+      "C": "you shall eat dust for the rest of your life",
+      "D": "you shall live in hotel suite forever"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 20,
+    "question": "One of the following sets is not a set of people who disobeyed God",
+    "options": {
+      "A": "Cain, Pharaoh, Achan and Han",
+      "B": "King Saul, Absalom and Amnon",
+      "C": "King Ahab, Judas and Nebuchadnezzar",
+      "D": "Samuel, Enoch, Daniel and Esther"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 21,
+    "question": "God created _____ on the fourth day",
+    "options": {
+      "A": "land",
+      "B": "firmament",
+      "C": "water",
+      "D": "heavenly bodies"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 22,
+    "question": "God created Eve because Adam was",
+    "options": {
+      "A": "lonely",
+      "B": "demanding",
+      "C": "friendly",
+      "D": "complaining and murmuring"
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 23,
+    "question": "The cities God destroyed due to the sin of marrying people of the same gender were",
+    "options": {
+      "A": "Bethany and Galilee",
+      "B": "Sodom and Gomorrah",
+      "C": "Sodom and Galilee",
+      "D": "Gomorrah and Egypt"
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 24,
+    "question": "God _____ gay marriage.",
+    "options": {
+      "A": "despises",
+      "B": "ignores",
+      "C": "fancy",
+      "D": "favours"
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 25,
+    "question": "Failure to do what we are instructed to do is called",
+    "options": {
+      "A": "compliance",
+      "B": "disobedience",
+      "C": "submission",
+      "D": "conformity"
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 26,
+    "question": "The biblical account of the first act of human disobedience is written in",
+    "options": {
+      "A": "Genesis 30:1–19",
+      "B": "Genesis 3:1–19",
+      "C": "1 Peter 2:9",
+      "D": "Matthew 5:2–9"
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 27,
+    "question": "One of these is not a consequence of disobedience by a student",
+    "options": {
+      "A": "expulsion from school",
+      "B": "poor academic performance",
+      "C": "public disgrace",
+      "D": "commendation by the teachers"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 28,
+    "question": "The following are offences that constitute disobedience to national laws except",
+    "options": {
+      "A": "bribery",
+      "B": "kidnapping",
+      "C": "abiding with rules",
+      "D": "destruction of government property"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 29,
+    "question": "The enactment of law by the government means the citizens must _____ it",
+    "options": {
+      "A": "disobey",
+      "B": "disrespect",
+      "C": "disregard",
+      "D": "obey"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 30,
+    "question": "Did God collect money for anything he created or put price on them?",
+    "options": {
+      "A": "yes",
+      "B": "no",
+      "C": "I don't know",
+      "D": "honestly, God did"
+    },
+    "answer": "B",
+    "image": null
+  }
+]; // <--- FIXED: Added missing closing bracket
 
 
-        const staticTheoryQuestions = [
-      {
-          "id": 1,
-          "question": "(A) Expatiate on the organised Biblical account of the creation story from day one to day six.\n(B) Explain the account of the creation of man and woman.\n(C) Write on the reasons why God created human beings.\n(D) Draw the sun and the nine other planets.",
-          "marks": null,
-          "image": null
-        },
-        {
-          "id": 2,
-          "question": "(A) Define marriage and state the origin of marriage.\n(B) Discuss the functions of marriage.\n(C) Describe how a Christian wedding is conducted.\n(D) Discuss the Christian and the traditional marriage.",
-          "marks": null,
-          "image": null
-        },
-        {
-          "id": 3,
-          "question": "(A) Define the words 'obedience' and 'disobedience'.\n(B) Analyse the story of Adam and Eve's disobedience.\n(C) Write out the consequences of Adam and Eve's disobedience and the subsequent curse by God.\n(D) Mention ways students disobey their parents, pastors and teachers at home, in the church and in school, and the consequences of such disobedience.",
-          "marks": null,
-          "image": null
-        }
-];
+const staticTheoryQuestions = [
+  {
+    "id": 1,
+    "question": "(A) Expatiate on the organised Biblical account of the creation story from day one to day six.\n(B) Explain the account of the creation of man and woman.\n(C) Write on the reasons why God created human beings.\n(D) Draw the sun and the nine other planets.",
+    "marks": null,
+    "image": null
+  },
+  {
+    "id": 2,
+    "question": "(A) Define marriage and state the origin of marriage.\n(B) Discuss the functions of marriage.\n(C) Describe how a Christian wedding is conducted.\n(D) Discuss the Christian and the traditional marriage.",
+    "marks": null,
+    "image": null
+  },
+  {
+    "id": 3,
+    "question": "(A) Define the words 'obedience' and 'disobedience'.\n(B) Analyse the story of Adam and Eve's disobedience.\n(C) Write out the consequences of Adam and Eve's disobedience and the subsequent curse by God.\n(D) Mention ways students disobey their parents, pastors and teachers at home, in the church and in school, and the consequences of such disobedience.",
+    "marks": null,
+    "image": null
+  }
+]; 
+
+
+
         // ================== APPLICATION VARIABLES ==================
         let questions = [];
         let currentQuestion = 0;
@@ -1141,12 +1144,12 @@
         };
        
                     // ================== TIMER ==================
-                let timeLeft = 60 * 90; // 90 minutes in FIRSTs
+                let timeLeft = 60 * 90; // 90 minutes in seconds
                 const timerEl = document.getElementById('timer');
                 const timerInterval = setInterval(() => {
                     const hours = Math.floor(timeLeft / 3600);
                     const minutes = Math.floor((timeLeft % 3600) / 60);
-                    const FIRSTs = timeLeft % 60;
+                    const seconds = timeLeft % 60;
                     
                     // Build display string
                     let display = '';
@@ -1156,13 +1159,13 @@
                     if (minutes > 0 || hours > 0) { // show minutes if any hour or minute >0
                         display += `${minutes} Min: `;
                     }
-                    display += `${FIRSTs} Sec`;
+                    display += `${seconds} Sec`;
                     
                     timerEl.textContent = `Time Remaining: ${display}`;
                     timeLeft--;
                    
                     // Change color when time is running out (less than 5 minutes)
-                    if (timeLeft < 300) { // 5 minutes = 300 FIRSTs
+                    if (timeLeft < 300) { // 5 minutes = 300 seconds
                         timerEl.style.color = 'red';
                         timerEl.style.animation = 'pulse 1s infinite';
                     }
@@ -1519,13 +1522,13 @@
            
             let hours = now.getHours();
             let minutes = now.getMinutes();
-            let FIRSTs = now.getFIRSTs();
+            let seconds = now.getSeconds();
             let ampm = hours >= 12 ? "PM" : "AM";
             hours = hours % 12 || 12;
             minutes = minutes < 10 ? "0" + minutes : minutes;
-            FIRSTs = FIRSTs < 10 ? "0" + FIRSTs : FIRSTs;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
            
-            let formattedDateTime = `${month} ${day}${suffix} ${year}, ${hours}:${minutes}:${FIRSTs} ${ampm}`;
+            let formattedDateTime = `${month} ${day}${suffix} ${year}, ${hours}:${minutes}:${seconds} ${ampm}`;
             document.getElementById("datetime").innerText = formattedDateTime;
         }
        
