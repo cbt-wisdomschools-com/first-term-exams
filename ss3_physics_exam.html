@@ -1,0 +1,1848 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="fav_icon2.ico">
+    <title>cbt.wisdom foundationschools.org - PHYSICS SS3 Exam</title>
+    <script>
+         // Disable back navigation
+    history.pushState(null, null, location.href);
+    window.onpopstate = function () {
+        history.go(1);
+    };
+
+     let backClickCount = 0;
+            let allowBack = false;
+
+            history.pushState(null, null, location.href);
+
+            window.onpopstate = function () {
+                if (!allowBack) {
+                    backClickCount++;
+
+                    if (backClickCount >= 50) {
+                        allowBack = true;
+                        alert("You have tried 50 times. Going back now...");
+                        history.back();
+                        return;
+                    }
+
+                    showBackModal();
+                }
+            };
+
+            function showBackModal() {
+                document.getElementById("backModalOverlay").style.display = "flex";
+                document.getElementById("passwordContainer").style.display = "none";
+                document.getElementById("backPassword").value = "";
+               
+                document.getElementById("modalButtons").innerHTML = `
+                    <button onclick="handleYes()" style="padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; background: limegreen; color: white; font-size: 16px; cursor: pointer;">Yes</button>
+                    <button onclick="closeBackModal()" style="padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; background: crimson; color: white; font-size: 16px; cursor: pointer;">No</button>
+                `;
+            }
+
+            function closeBackModal() {
+                document.getElementById("backModalOverlay").style.display = "none";
+                history.pushState(null, null, location.href);
+            }
+
+            function handleYes() {
+                document.getElementById("passwordContainer").style.display = "block";
+                document.getElementById("modalButtons").innerHTML = `
+                    <button onclick="checkPassword()" style="padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; background: limegreen; color: white; font-size: 16px; cursor: pointer;">Submit</button>
+                    <button onclick="closeBackModal()" style="padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; background: crimson; color: white; font-size: 16px; cursor: pointer;">Cancel</button>
+                `;
+            }
+
+            function checkPassword() {
+                const correctPassword = "admin123";
+                const enteredPassword = document.getElementById("backPassword").value;
+
+                if (enteredPassword === correctPassword) {
+                    allowBack = true;
+                    document.getElementById("backModalOverlay").style.display = "none";
+                    history.back();
+                } else {
+                    alert("Incorrect password. Staying on this page.");
+                    closeBackModal();
+                }
+            }
+    </script>
+</head>
+         <div id="backModalOverlay" style="display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.8); color: #fff; font-family: Arial, sans-serif; justify-content: center; align-items: center; flex-direction: column;">
+                <div id="backModal" style="background: #222; padding: 30px; border-radius: 10px; text-align: center; width: 90%; max-width: 400px;">
+                    <p style="font-size: 18px; margin: 0 0 10px;">Do you really want to go back?</p>
+
+                    <div id="passwordContainer" style="display: none;">
+                        <p style="margin-top: 10px;">Enter password to go back:</p>
+                        <input type="password" id="backPassword" placeholder="Enter password"
+                            style="padding: 10px; width: 80%; margin-top: 10px; border-radius: 5px; border: none; font-size: 16px;">
+                    </div>
+
+                    <div id="modalButtons" style="margin-top: 20px;">
+                        <button onclick="handleYes()" style="padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; background: limegreen; color: white; font-size: 16px; cursor: pointer;">Yes</button>
+                        <button onclick="closeBackModal()" style="padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; background: crimson; color: white; font-size: 16px; cursor: pointer;">No</button>
+                    </div>
+                </div>
+            </div>
+                      
+
+    <style>
+        body {
+            position: relative;
+            z-index: 1;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8f0;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('img/wisdom_logo1.png') no-repeat center center;
+            background-size: 300px 300px;
+            opacity: 0.1;
+            z-index: 0;
+            pointer-events: none;
+        }
+        #logout-container {
+            text-align: right;
+            padding: 10px;
+            background: #2c3e50;
+        }
+        #datetime {
+            color:gold;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            margin: 10px 0;
+        }
+        #logout {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 5px;
+        }
+        #header {
+            padding: 20px;
+            background: linear-gradient(to right, orange, purple);
+            color: white;
+            border-bottom: 5px solid #ff9800;
+        }
+        #logo img {
+            max-width: 200px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        #student-info {
+            margin-top: 20px;
+            text-align: center;
+        }
+        #student-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 10px;
+            border: 3px solid white;
+            background: #ddd;
+        }
+        #welcome-message {
+            color: #ffeb3b;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        #userAnswerCount {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            width: 200px;
+            z-index: 100;
+        }
+        #answeredLabel {
+            color: lime;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        #unansweredLabel {
+            color: red;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        .container {
+            margin: 20px auto;
+            width: 80%;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        #questionText {
+            width: 98%;
+            min-height: 100px;
+            resize: none;
+            padding: 15px;
+            font-size: 18px;
+            color: red; /*#333;*/
+            background-color: lime;/* #f9f9f9;*/
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-bottom: 15px;
+            font-family: Arial, "Segoe UI Symbol", "Apple Symbols", sans-serif;
+        }
+        .option-group {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 12px;
+            background-color: #f5f5f5;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .option-group:hover {
+            background-color: #e8f5e8;
+        }
+        .option-group input {
+            margin-right: 15px;
+            transform: scale(1.3);
+        }
+        .option-group label {
+            font-weight: bold;
+            font-size: 16px;
+            color: #333;
+            font-family: Arial, "Segoe UI Symbol", "Apple Symbols", sans-serif;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .btn-cool {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background: #2e7d32;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+        .btn-cool:hover {
+            background: #1b5e20;
+        }
+        .questionButtons {
+            margin: 15px 0;
+            text-align: center;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+        }
+        .question-btn {
+            margin: 3px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: #eee;
+            min-width: 40px;
+            transition: all 0.3s;
+        }
+        .question-btn:hover {
+            background-color: #d0f0d0;
+        }
+        #timer {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e74c3c;
+            text-align: center;
+            margin: 10px 0;
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+            border: 2px solid #e74c3c;
+        }
+        .section-toggle {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .section-btn {
+            padding: 12px 24px;
+            margin: 0 10px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .section-btn.active {
+            background-color: #2e7d32;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .section-btn:not(.active) {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+        #theorySection {
+            display: none;
+            background: #fff9e6;
+            color: #333;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px auto;
+            width: 80%;
+            border: 2px solid #ff9800;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        #theoryQuestionText {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 5px;
+            border-left: 5px solid #ff9800;
+            font-family: Arial, sans-serif;
+        }
+        #theoryAnswer {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 200px;
+            font-family: Arial, sans-serif;
+            margin-bottom: 15px;
+        }
+        .theory-nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .theory-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .theory-save-btn {
+            background-color: #28a745;
+            color: white;
+        }
+        .theory-save-btn:hover {
+            background-color: #218838;
+        }
+        .theory-prev-btn, .theory-next-btn {
+            background-color: #007bff;
+            color: white;
+        }
+        .theory-prev-btn:hover, .theory-next-btn:hover {
+            background-color: #0069d9;
+        }
+        .theory-submit-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+        .theory-submit-btn:hover {
+            background-color: #c82333;
+        }
+        .theory-status {
+            text-align: center;
+            margin: 10px 0;
+            font-weight: bold;
+            color: #333;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+        }
+        .windows-activate {
+            text-align: center;
+            margin-top: 30px;
+            color: #333;
+            font-size: 14px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin: 20px;
+        }
+        .exam-info {
+            text-align: center;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        /* Math symbols styling */
+        sup, sub {
+            font-size: 0.75em;
+            line-height: 1;
+        }
+        sup {
+            vertical-align: super;
+        }
+        sub {
+            vertical-align: sub;
+        }
+        /* Theory Question Images */
+        .theory-image-container {
+            margin: 15px 0;
+            text-align: center;
+        }
+        .theory-image-wrapper {
+            display: inline-block;
+            max-width: 100%;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .theory-question-image {
+            max-width: 100%;
+            max-height: 300px;
+            height: auto;
+            border-radius: 5px;
+            display: block;
+            margin: 0 auto;
+            background: #f0f0f0;
+            padding: 10px;
+        }
+        .image-caption {
+            font-style: italic;
+            color: #666;
+            margin-top: 8px;
+            font-size: 14px;
+            text-align: center;
+        }
+        /* Objective question images */
+        #questionImageContainer {
+            text-align: center;
+            margin: 15px 0;
+        }
+        .question-image {
+            max-width: 100%;
+            max-height: 250px;
+            height: auto;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            padding: 5px;
+            background: white;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+         .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgb(150,125,150);
+            padding: 10px 0;
+        }
+    
+        /* Moving text animation */
+        .marquee-text {
+            display: inline-block;
+            color: gold;
+            font-size: 24px;
+            font-weight: bold;
+            animation: marquee 10s linear infinite;
+        }
+
+        /* Keyframes for moving text */
+        @keyframes marquee {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+
+        /* Logo container - makes it a flex container for horizontal layout */
+#logo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    padding: 20px 0;
+}
+
+/* Style for the center/main logo */
+#logo img:not(.logo-left img):not(.logo-right img) {
+    max-width: 200px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+/* Left logo container */
+.logo-left {
+    flex: 0 0 auto;
+    z-index: 1;
+    margin-left: 20px;
+}
+
+/* Right logo container */
+.logo-right {
+    flex: 0 0 auto;
+    z-index: 1;
+    margin-right: 20px;
+}
+
+/* Logo images inside left and right containers */
+.logo-left img,
+.logo-right img {
+    max-width: 100px;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+/* Hover effect for left and right logos */
+.logo-left img:hover,
+.logo-right img:hover {
+    transform: scale(1.1);
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+    #logo {
+        flex-direction: column;
+        gap: 15px;
+        padding: 10px 0;
+    }
+    
+    #logo img:not(.logo-left img):not(.logo-right img) {
+        position: static;
+        transform: none;
+        margin: 10px auto;
+    }
+    
+    .logo-left, .logo-right {
+        margin: 5px 0;
+    }
+    
+    .logo-left img,
+    .logo-right img {
+        max-width: 80px;
+    }
+}
+
+
+
+    </style>
+</head>
+<body oncontextmenu="return false">
+    <div id="header">
+        <div id="logout-container">
+            <button id="logout" onclick="logout()">Logout</button>
+                 <div class="marquee-container">
+        <span class="marquee-text">WISDOM FOUNDATION SCHOOLS  :  GATEWAY TO THE UNIVERSITY</span>
+    </div>
+        </div>
+        <div id="logo">
+            <img src="img/wisdom_logo1.png" alt="image">
+
+               <!--<div class="logo-left">
+                <img src="img/9ja1.png" alt="Nigeria Logo" >
+            </div>
+
+            <div class="logo-right">
+                <img src="img/nappps1.png" alt="NAPPS Logo" >
+            </div>-->
+        </div>
+
+           
+            
+
+        <div id="student-info">
+            <center><strong>ATTENTION! CLICK ON SUBMIT BUTTON BEFORE YOUR TIME IS UP TO SAVE YOUR SCORE</strong></center>
+            <center><p id="datetime"></p></center>
+              <div id="welcome-message">
+            <label id="usernameDisplay"></label>
+        </div>
+         <div class="student-info">
+          <img id="userImage" src="img/default_user.jpg" alt="Student Image" style="width:120px; height:120px; border-radius:50%; border:3px solid #008000; display:block; margin:0 auto;">
+      
+          <h2 id="username">Student Name</h2>
+           </div>
+
+     
+
+    
+        <center><h3>WISDOM FOUNDATION SCHOOLS EGBEWA  ADO EKITI </h3></center> 
+        <center><h3>FIRST TERM EXAMINATION 2026/2027 ACADEMIC SESSION</h3></center>
+       
+        <!-- SECTION TOGGLE BUTTONS -->
+        <div class="section-toggle">
+            <button id="objectivesBtn" class="section-btn active" onclick="showSection('objectives')">OBJECTIVE QUESTIONS</button>
+            <button id="theoryBtn" class="section-btn" onclick="showSection('theory')">THEORY QUESTIONS</button>
+        </div>
+       
+        <div class="exam-info">
+            Exam: <span id="examInfo" style="color: lime;">  PHYSICS SS3 (FIRST TERM)</span>
+        </div>
+       
+        <div id="timer"></div>
+    </div>
+   
+    <!-- OBJECTIVES SECTION -->
+    <div id="objectivesSection">
+        <div class="container">
+            <h5 style="color: #d35400; text-align: center;">INSTRUCTIONS: READ THE QUESTIONS CAREFULLY BEFORE YOU CHOOSE YOUR ANSWER</h5>
+            <div class="scroll-container">
+                <div id="questionText"></div>
+            </div>
+           
+            <div id="questionImageContainer"></div>
+           
+            <div class="option-group">
+                <label class="option"><strong>A.</strong><input type="radio" name="option" value="A"> <span id="optA"></span></label>
+            </div>
+            <div class="option-group">
+                <label class="option"><strong>B.</strong><input type="radio" name="option" value="B"> <span id="optB"></span></label>
+            </div>
+            <div class="option-group">
+                <label class="option"><strong>C.</strong><input type="radio" name="option" value="C"> <span id="optC"></span></label>
+            </div>
+            <div class="option-group">
+                <label class="option"><strong>D.</strong><input type="radio" name="option" value="D"> <span id="optD"></span></label>
+            </div>
+        </div>
+       
+        <div class="nav-buttons">
+            <button onclick="prevQuestion()" class="btn-cool">Previous</button>
+            <button onclick="nextQuestion()" class="btn-cool">Next</button>
+            <button onclick="submitExam()" class="btn-cool">Submit Objectives</button>
+        </div>
+       
+        <!-- Question navigation buttons -->
+        <div class="container">
+            <div id="questionButtons" class="questionButtons"></div>
+        </div>
+    </div>
+   
+    <!-- THEORY SECTION -->
+    <div id="theorySection">
+        <h3 style="text-align: center; color: #d35400; margin-bottom: 20px;">THEORY QUESTIONS SECTION</h3>
+        <div class="theory-status" id="theoryStatus">
+            Question 1 of 5 | Saved: 0/5
+        </div>
+        <div id="theoryQuestionContainer">
+            <p id="theoryQuestionText">Loading theory questions...</p>
+            <div id="theoryImageContainer"></div>
+            <textarea id="theoryAnswer" rows="8" placeholder="Write your detailed answer here..."></textarea>
+            <div class="theory-nav-buttons">
+                <button onclick="prevTheoryQuestion()" class="theory-btn theory-prev-btn">Previous</button>
+                <button onclick="saveTheoryAnswer()" class="theory-btn theory-save-btn">Save Answer</button>
+                <button onclick="nextTheoryQuestion()" class="theory-btn theory-next-btn">Next</button>
+                <button onclick="submitTheoryExam()" class="theory-btn theory-submit-btn">Submit Theory</button>
+            </div>
+        </div>
+    </div>
+   
+    <div id="userAnswerCount">
+        <p id="answeredLabel">Answered: 0/5</p>
+        <p id="unansweredLabel">Unanswered: 5/5</p>
+    </div>
+             <div class="marquee-container">
+        <span class="marquee-text"> PHYSICS SS3  FOR FIRST TERM EXAMINATIONS 2026/2027 ACADEMIC SESSION </span>
+    </div>
+   
+    <div class="windows-activate">
+        <p> &copy; cbt.<span style="color: red;">wisdom foundation</span><span style="color: green;">schools</span>.org</p>
+    </div>
+
+
+    <script>
+           // Get stored username and image from sessionStorage
+       
+                    // ================== STATIC QUESTIONS DATA ==================
+  const staticObjectivesQuestions = [
+   {
+    "id": 1,
+    "question": "The process by which energy changes from one form to another is known as...",
+    "options": {
+      "A": "energy degradation.",
+      "B": "energy conversion.",
+      "C": "energy conservation.",
+      "D": "energy dissipation."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 2,
+    "question": "A microphone converts...",
+    "options": {
+      "A": "electrical energy into sound energy.",
+      "B": "sound energy into electrical energy.",
+      "C": "mechanical energy into light energy.",
+      "D": "sound energy into heat energy."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 3,
+    "question": "Which of the following devices converts chemical energy into electrical energy?",
+    "options": {
+      "A": "Electric generator",
+      "B": "Solar panel",
+      "C": "Dry cell (battery)",
+      "D": "Electric motor"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 4,
+    "question": "The energy transformation that occurs in an electric iron is primarily from...",
+    "options": {
+      "A": "electrical to light.",
+      "B": "electrical to mechanical.",
+      "C": "electrical to thermal (heat).",
+      "D": "thermal to electrical."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 5,
+    "question": "In a hydroelectric power station, the energy conversion sequence is...",
+    "options": {
+      "A": "potential → kinetic → mechanical → electrical.",
+      "B": "kinetic → potential → mechanical → electrical.",
+      "C": "chemical → thermal → mechanical → electrical.",
+      "D": "nuclear → thermal → kinetic → electrical."
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 6,
+    "question": "The principle of conservation of energy states that energy...",
+    "options": {
+      "A": "can be created but not destroyed.",
+      "B": "can be destroyed but not created.",
+      "C": "cannot be created or destroyed, only transformed.",
+      "D": "is always lost as heat in any process."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 7,
+    "question": "A 100 W electric bulb is only 10% efficient. The power converted to light is...",
+    "options": {
+      "A": "100 W.",
+      "B": "90 W.",
+      "C": "10 W.",
+      "D": "1 W."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 8,
+    "question": "A machine receives 5000 J of energy and produces 3500 J of useful work. Its efficiency is...",
+    "options": {
+      "A": "143%.",
+      "B": "85%.",
+      "C": "70%.",
+      "D": "30%."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 9,
+    "question": "Which of the following is a common cause of energy loss in all practical machines?",
+    "options": {
+      "A": "Lubrication",
+      "B": "Friction",
+      "C": "Streamlining",
+      "D": "Efficient design"
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 10,
+    "question": "In an energy conversion system, the energy that is not converted to useful output is usually lost as...",
+    "options": {
+      "A": "light.",
+      "B": "sound.",
+      "C": "heat.",
+      "D": "electricity."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 11,
+    "question": "Photosynthesis is a process that converts...",
+    "options": {
+      "A": "light energy into chemical energy.",
+      "B": "chemical energy into light energy.",
+      "C": "thermal energy into chemical energy.",
+      "D": "light energy into thermal energy."
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 12,
+    "question": "An electric motor converts electrical energy into...",
+    "options": {
+      "A": "sound energy.",
+      "B": "light energy.",
+      "C": "mechanical energy (rotation).",
+      "D": "chemical energy."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 13,
+    "question": "A loudspeaker converts electrical energy into...",
+    "options": {
+      "A": "light energy.",
+      "B": "sound energy + heat.",
+      "C": "chemical energy.",
+      "D": "mechanical energy only."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 14,
+    "question": "The energy transformation in a torchlight (flashlight) is...",
+    "options": {
+      "A": "electrical → light.",
+      "B": "chemical → electrical → light + heat.",
+      "C": "chemical → light.",
+      "D": "light → electrical."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 15,
+    "question": "A generator (dynamo) converts...",
+    "options": {
+      "A": "electrical energy into mechanical energy.",
+      "B": "mechanical energy into electrical energy.",
+      "C": "chemical energy into electrical energy.",
+      "D": "thermal energy into electrical energy."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 16,
+    "question": "Power is transmitted at high voltage over long distances to...",
+    "options": {
+      "A": "increase the current in the lines.",
+      "B": "decrease power loss (I²R) in the cables.",
+      "C": "make it safer for domestic use.",
+      "D": "increase the resistance of the lines."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 17,
+    "question": "The power loss in a transmission line is given by the formula...",
+    "options": {
+      "A": "V/R.",
+      "B": "V²/R.",
+      "C": "I²R.",
+      "D": "IR."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 18,
+    "question": "A step-up transformer is used at a power generating station to...",
+    "options": {
+      "A": "increase current and decrease voltage.",
+      "B": "decrease voltage and increase current.",
+      "C": "increase voltage and decrease current.",
+      "D": "increase both voltage and current."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 19,
+    "question": "A transformer has 400 turns in the primary and 40 turns in the secondary. If the primary voltage is 150 V, the secondary voltage is...",
+    "options": {
+      "A": "1500 V.",
+      "B": "150 V.",
+      "C": "15 V.",
+      "D": "1.5 V."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 20,
+    "question": "For the transformer in question 19, if the primary current is 2 A, the secondary current (assuming 100% efficiency) is...",
+    "options": {
+      "A": "0.2 A.",
+      "B": "2 A.",
+      "C": "20 A.",
+      "D": "200 A."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 21,
+    "question": "An electric generator rated 10 kW, 2 kV distributes power through a cable of total resistance 15 Ω. The current in the cable is...",
+    "options": {
+      "A": "0.2 A.",
+      "B": "5 A.",
+      "C": "20 A.",
+      "D": "50 A."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 22,
+    "question": "Using the data in question 21, the power loss in the cable is...",
+    "options": {
+      "A": "75 W.",
+      "B": "150 W.",
+      "C": "375 W.",
+      "D": "750 W."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 23,
+    "question": "Which of the following is a mechanical transmission system?",
+    "options": {
+      "A": "Overhead cables",
+      "B": "Hydraulic fluid",
+      "C": "Belt and pulley",
+      "D": "Transformer"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 24,
+    "question": "A significant advantage of AC transmission over DC transmission is that...",
+    "options": {
+      "A": "AC is safer for domestic use.",
+      "B": "AC voltage can be easily changed using transformers.",
+      "C": "AC lines have no resistance.",
+      "D": "AC does not suffer any power loss."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 25,
+    "question": "Hydraulic transmission systems use pressurized...",
+    "options": {
+      "A": "air.",
+      "B": "oil or fluid.",
+      "C": "steam.",
+      "D": "gas."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 26,
+    "question": "An advantage of hydraulic systems is their ability to...",
+    "options": {
+      "A": "transmit power over very long distances without loss.",
+      "B": "transmit high forces through small pipes and hoses.",
+      "C": "operate without any maintenance.",
+      "D": "convert energy with 100% efficiency."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 27,
+    "question": "A machine is a device that...",
+    "options": {
+      "A": "creates energy.",
+      "B": "converts mass into energy.",
+      "C": "makes work easier.",
+      "D": "stores energy for future use."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 28,
+    "question": "Which of the following is a valid way a machine can make work easier?",
+    "options": {
+      "A": "Multiplying force",
+      "B": "Changing the direction of a force",
+      "C": "Increasing speed",
+      "D": "All of the above"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 29,
+    "question": "Mechanical advantage (M.A) is defined as the ratio of...",
+    "options": {
+      "A": "effort to load.",
+      "B": "load to effort.",
+      "C": "distance moved by effort to distance moved by load.",
+      "D": "work output to work input."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 30,
+    "question": "Velocity ratio (V.R.) is defined as the ratio of...",
+    "options": {
+      "A": "load to effort.",
+      "B": "effort to load.",
+      "C": "distance moved by load to distance moved by effort.",
+      "D": "distance moved by effort to distance moved by load."
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 31,
+    "question": "A lever has a load of 200 N and an effort of 50 N. Its mechanical advantage is...",
+    "options": {
+      "A": "0.25.",
+      "B": "4.",
+      "C": "150.",
+      "D": "250."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 32,
+    "question": "A machine has a velocity ratio of 5 and a mechanical advantage of 4. Its efficiency is...",
+    "options": {
+      "A": "20%.",
+      "B": "80%.",
+      "C": "125%.",
+      "D": "1.25%."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 33,
+    "question": "The efficiency of a machine is always less than 100% because of...",
+    "options": {
+      "A": "the law of conservation of energy.",
+      "B": "work done against friction.",
+      "C": "the machine's high velocity ratio.",
+      "D": "the load being too heavy."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 34,
+    "question": "A wheelbarrow is an example of a...",
+    "options": {
+      "A": "first-class lever.",
+      "B": "second-class lever.",
+      "C": "third-class lever.",
+      "D": "pulley system."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 35,
+    "question": "The human forearm lifting a weight is an example of a...",
+    "options": {
+      "A": "first-class lever.",
+      "B": "second-class lever.",
+      "C": "third-class lever.",
+      "D": "wedge."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 36,
+    "question": "A seesaw is a classic example of a...",
+    "options": {
+      "A": "first-class lever.",
+      "B": "second-class lever.",
+      "C": "third-class lever.",
+      "D": "screw."
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 37,
+    "question": "A fixed pulley is used primarily to...",
+    "options": {
+      "A": "multiply the effort force.",
+      "B": "change the direction of the effort force.",
+      "C": "increase the amount of work done.",
+      "D": "store energy."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 38,
+    "question": "A screw is essentially an...",
+    "options": {
+      "A": "inclined plane wrapped around a cylinder.",
+      "B": "lever with a pivot at the end.",
+      "C": "wedge with two inclined planes.",
+      "D": "pulley with a groove."
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 39,
+    "question": "A bicycle is an example of a...",
+    "options": {
+      "A": "simple machine.",
+      "B": "compound machine (combination of simple machines).",
+      "C": "lever only.",
+      "D": "hydraulic machine."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 40,
+    "question": "A machine with a V.R. of 4 lifts a load of 400 N with an effort of 120 N. Its efficiency is...",
+    "options": {
+      "A": "30%.",
+      "B": "48%.",
+      "C": "83.3%.",
+      "D": "120%."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 41,
+    "question": "Regular maintenance of machines is important because it...",
+    "options": {
+      "A": "increases energy consumption.",
+      "B": "shortens the machine's operational life.",
+      "C": "prevents unexpected major failures.",
+      "D": "increases the cost of operation."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 42,
+    "question": "The type of maintenance performed at fixed intervals regardless of the machine's condition is called...",
+    "options": {
+      "A": "corrective maintenance.",
+      "B": "predictive maintenance.",
+      "C": "preventive (routine) maintenance.",
+      "D": "breakdown maintenance."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 43,
+    "question": "Repairing a machine only after it has broken down is known as...",
+    "options": {
+      "A": "preventive maintenance.",
+      "B": "predictive maintenance.",
+      "C": "corrective maintenance.",
+      "D": "scheduled maintenance."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 44,
+    "question": "A common fault in a bicycle is a slipping chain. The corrective measure is to...",
+    "options": {
+      "A": "replace the tyres.",
+      "B": "lubricate and tighten the chain.",
+      "C": "change the brake pads.",
+      "D": "inflate the tyres."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 45,
+    "question": "Lubrication of machine parts is done primarily to...",
+    "options": {
+      "A": "increase friction between parts.",
+      "B": "reduce friction and prevent wear.",
+      "C": "increase the machine's weight.",
+      "D": "generate more heat."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 46,
+    "question": "Which of the following is a crucial safety procedure before repairing an electrical appliance?",
+    "options": {
+      "A": "Work with wet hands for better grip.",
+      "B": "Turn off and unplug the appliance.",
+      "C": "Wear loose clothing for comfort.",
+      "D": "Use any available tool, even if damaged."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 47,
+    "question": "A multimeter is an essential tool used for...",
+    "options": {
+      "A": "tightening screws and bolts.",
+      "B": "measuring electrical quantities like voltage and current.",
+      "C": "cutting wires and cables.",
+      "D": "applying grease to moving parts."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 48,
+    "question": "The tool specifically designed for applying lubricant to machine parts is a...",
+    "options": {
+      "A": "spanner.",
+      "B": "screwdriver.",
+      "C": "grease gun.",
+      "D": "pliers."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 49,
+    "question": "Predictive maintenance relies on...",
+    "options": {
+      "A": "guesswork and intuition.",
+      "B": "fixing machines after they fail.",
+      "C": "data analysis and sensors to predict failures.",
+      "D": "a fixed time schedule for servicing."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 50,
+    "question": "A dam is a structure built across a river primarily to...",
+    "options": {
+      "A": "increase the river's flow rate.",
+      "B": "hold back water and create a reservoir.",
+      "C": "generate wind energy.",
+      "D": "prevent rainfall in the area."
+    },
+    "answer": "B",
+    "image": null
+  }
+];
+
+const staticTheoryQuestions = [
+  {
+    "id": 1,
+    "question": "(a) State the principle of conservation of energy.\n(b) Describe the sequence of energy conversions that takes place in:\n(i) A hydroelectric power station.\n(ii) A car engine.\n(c) A machine is supplied with 6000 J of energy and produces 4200 J of useful work.\n(i) Calculate the efficiency of the machine.\n(ii) Calculate the amount of energy wasted.",
+    "marks": null,
+    "image": null
+  },
+  {
+    "id": 2,
+    "question": "(a) Explain why electrical power is transmitted at very high voltages over long distances.\n(b) A power station generates 100 kW of power at 2 kV. This is transmitted via cables with a total resistance of 5 Ω. Calculate:\n(i) The current in the transmission lines.\n(ii) The power loss in the cables.\n(iii) The percentage power loss.\n(c) State two advantages of AC transmission over DC transmission.",
+    "marks": null,
+    "image": null
+  },
+  {
+    "id": 3,
+    "question": "(a) With the aid of a labelled diagram, explain the principle of operation of a simple step-up transformer.\n(b) A step-down transformer is used to reduce the voltage from 240 V on the primary to 12 V on the secondary. The primary coil has 1200 turns and the secondary current is 4 A. Calculate:\n(i) The number of turns in the secondary coil.\n(ii) The primary current, assuming 100% efficiency.\n(iii) State two reasons why the efficiency of a real transformer is less than 100%.",
+    "marks": null,
+    "image": null
+  },
+  {
+    "id": 4,
+    "question": "(a) Define the following terms as applied to machines:\n(i) Mechanical Advantage (M.A.)\n(ii) Velocity Ratio (V.R.)\n(iii) Efficiency\n(b) A machine with a velocity ratio of 6 is used to lift a load of 600 N using an effort of 120 N. Calculate:\n(i) The mechanical advantage.\n(ii) The efficiency of the machine.\n(iii) The work input if the effort moves a distance of 3 m.\n(iv) The work output in this case.",
+    "marks": null,
+    "image": null
+  },
+  {
+    "id": 5,
+    "question": "(a) List the three classes of levers. For each class, give one example and sketch a simple diagram showing the positions of the load (L), effort (E), and fulcrum (F).\n(b) Explain how the use of machines contributes to industrial and economic development in a country like Nigeria.",
+    "marks": null,
+    "image": null
+  }
+];
+        // ================== APPLICATION VARIABLES ==================
+        let questions = [];
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let theoryQuestions = [];
+        let currentTheory = 0;
+        let theoryAnswers = [];
+        let currentSection = 'objectives';
+       
+        // ================== INITIALIZATION ==================
+        window.onload = function () {
+            // Extract exam info from the page
+            const examInfoElement = document.getElementById('examInfo');
+            if (examInfoElement) {
+                const examInfoText = examInfoElement.textContent;
+                // Parse the text to extract subject and class
+                // This is a simple example - adjust based on your actual text format
+                localStorage.setItem('examSubject', 'EXAM');
+                localStorage.setItem('examClass', 'RESULT');
+            }
+            localStorage.setItem('examTerm', 'FIRST TERM 2026/2027');
+      
+             const username = sessionStorage.getItem('username');
+                const image = sessionStorage.getItem('image');
+
+                if (!username) {
+                  window.location.href = 'index.html';
+                } else {
+                  document.getElementById('username').innerText = username;
+                  
+              
+                /*document.getElementById('userImage').src =
+              'img/' + (sessionStorage.getItem('image') || 'default_user.jpg');*/
+                }
+            document.getElementById('userImage').src = sessionStorage.getItem('image') || 'img/default_user.jpg';
+           
+            // Load static questions
+            questions = staticObjectivesQuestions;
+            theoryQuestions = staticTheoryQuestions;
+           
+            userAnswers = new Array(questions.length);
+            theoryAnswers = new Array(theoryQuestions.length).fill('');
+           
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+           
+            displayQuestion();
+            renderQuestionButtons();
+            countUserSelections();
+            updateTheoryStatus();
+        };
+       
+                    // ================== TIMER ==================
+                let timeLeft = 60 * 90; // 90 minutes in seconds
+                const timerEl = document.getElementById('timer');
+                const timerInterval = setInterval(() => {
+                    const hours = Math.floor(timeLeft / 3600);
+                    const minutes = Math.floor((timeLeft % 3600) / 60);
+                    const seconds = timeLeft % 60;
+                    
+                    // Build display string
+                    let display = '';
+                    if (hours > 0) {
+                        display += `${hours} Hr:`;
+                    }
+                    if (minutes > 0 || hours > 0) { // show minutes if any hour or minute >0
+                        display += `${minutes} Min: `;
+                    }
+                    display += `${seconds} Sec`;
+                    
+                    timerEl.textContent = `Time Remaining: ${display}`;
+                    timeLeft--;
+                   
+                    // Change color when time is running out (less than 5 minutes)
+                    if (timeLeft < 300) { // 5 minutes = 300 seconds
+                        timerEl.style.color = 'red';
+                        timerEl.style.animation = 'pulse 1s infinite';
+                    }
+                   
+                    if (timeLeft < 0) {
+                        clearInterval(timerInterval);
+                        alert("Time is up! Your exam will be submitted automatically.");
+                        submitExam();
+                    }
+                }, 1000);
+       
+        // ================== SECTION TOGGLE ==================
+        function showSection(section) {
+            currentSection = section;
+            // Update button states
+            document.getElementById('objectivesBtn').classList.toggle('active', section === 'objectives');
+            document.getElementById('theoryBtn').classList.toggle('active', section === 'theory');
+           
+            // Show/hide sections
+            document.getElementById('objectivesSection').style.display = section === 'objectives' ? 'block' : 'none';
+            document.getElementById('theorySection').style.display = section === 'theory' ? 'block' : 'none';
+           
+            // Update navigation
+            if (section === 'theory') {
+                displayTheoryQuestion();
+            }
+        }
+       
+        // ================== MATH SYMBOL MAPPING ==================
+        function mapMathSymbol(text) {
+            if (!text) return '';
+           
+            return text
+                .replace(/&theta;/g, 'θ')
+                .replace(/&Theta;/g, 'Θ')
+                .replace(/&pi;/g, 'π')
+                .replace(/&Pi;/g, 'Π')
+                .replace(/&alpha;/g, 'α')
+                .replace(/&beta;/g, 'β')
+                .replace(/&gamma;/g, 'γ')
+                .replace(/&delta;/g, 'δ')
+                .replace(/&epsilon;/g, 'ε')
+                .replace(/&phi;/g, 'φ')
+                .replace(/&omega;/g, 'ω')
+                .replace(/&mu;/g, 'μ')
+                .replace(/&sigma;/g, 'σ')
+                .replace(/&lambda;/g, 'λ')
+                .replace(/&radic;/g, '√')
+                .replace(/&infin;/g, '∞')
+                .replace(/&int;/g, '∫')
+                .replace(/&sum;/g, '∑')
+                .replace(/&prod;/g, '∏')
+                .replace(/&part;/g, '∂')
+                .replace(/&deg;/g, '°')
+                .replace(/&times;/g, '×')
+                .replace(/&divide;/g, '÷')
+                .replace(/&plusmn;/g, '±')
+                .replace(/&le;/g, '≤')
+                .replace(/&ge;/g, '≥')
+                .replace(/&ne;/g, '≠')
+                .replace(/&frac12;/g, '½')
+                .replace(/&frac14;/g, '¼')
+                .replace(/&frac34;/g, '¾')
+                .replace(/\^(\d+)/g, '<sup>$1</sup>')
+                .replace(/\^\(([^)]+)\)/g, '<sup>$1</sup>')
+                .replace(/_(\d+)/g, '<sub>$1</sub>')
+                .replace(/_\(([^)]+)\)/g, '<sub>$1</sub>');
+        }
+       
+        // ================== OBJECTIVES FUNCTIONS ==================
+        function saveAnswer() {
+            const selected = document.querySelector('input[name="option"]:checked');
+            if (selected) {
+                userAnswers[currentQuestion] = selected.value;
+                countUserSelections();
+            }
+        }
+       
+        function displayQuestion() {
+            if (currentQuestion >= questions.length) return;
+           
+            const q = questions[currentQuestion];
+           
+            // Apply math symbol mapping
+            const questionText = mapMathSymbol(q.question);
+            const optA = mapMathSymbol(q.options.A);
+            const optB = mapMathSymbol(q.options.B);
+            const optC = mapMathSymbol(q.options.C);
+            const optD = mapMathSymbol(q.options.D);
+           
+            // Display question and options
+            document.getElementById('questionText').innerHTML = `${currentQuestion + 1}. ${questionText}`;
+            document.getElementById('optA').innerHTML = optA;
+            document.getElementById('optB').innerHTML = optB;
+            document.getElementById('optC').innerHTML = optC;
+            document.getElementById('optD').innerHTML = optD;
+           
+            // Handle question image
+            const imageContainer = document.getElementById('questionImageContainer');
+            if (q.image) {
+                imageContainer.innerHTML = `
+                    <div class="theory-image-wrapper">
+                        <img src="${q.image}" alt="Question Diagram" class="question-image">
+                    </div>
+                `;
+            } else {
+                imageContainer.innerHTML = '';
+            }
+           
+            // Clear and set radio buttons
+            const radios = document.getElementsByName('option');
+            radios.forEach(r => r.checked = false);
+           
+            if (userAnswers[currentQuestion]) {
+                document.querySelector(`input[name="option"][value="${userAnswers[currentQuestion]}"]`).checked = true;
+            }
+           
+            highlightCurrentButton();
+        }
+       
+        function nextQuestion() {
+            saveAnswer();
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+            }
+        }
+       
+        function prevQuestion() {
+            saveAnswer();
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+            }
+        }
+       
+        function renderQuestionButtons() {
+            const container = document.getElementById('questionButtons');
+            container.innerHTML = '';
+           
+            for (let i = 0; i < questions.length; i++) {
+                const btn = document.createElement('button');
+                btn.textContent = i + 1;
+                btn.className = 'question-btn';
+                btn.onclick = () => {
+                    saveAnswer();
+                    currentQuestion = i;
+                    displayQuestion();
+                };
+                container.appendChild(btn);
+            }
+            highlightCurrentButton();
+        }
+       
+        function highlightCurrentButton() {
+            document.querySelectorAll('.question-btn').forEach((btn, index) => {
+                const answered = userAnswers[index] !== undefined;
+                const current = index === currentQuestion;
+               
+                btn.style.backgroundColor = current ? '#5cb85c' : (answered ? '#337ab7' : '#eee');
+                btn.style.color = current || answered ? 'white' : 'black';
+                btn.style.border = current ? '2px solid #2e7d32' : '1px solid #444';
+            });
+        }
+       
+        function countUserSelections() {
+            let totalQuestions = questions.length;
+            let answeredCount = userAnswers.filter(answer => answer !== undefined).length;
+            let unansweredCount = totalQuestions - answeredCount;
+           
+            document.getElementById("answeredLabel").innerText = `Answered: ${answeredCount}/${totalQuestions}`;
+            document.getElementById("unansweredLabel").innerText = `Unanswered: ${unansweredCount}`;
+        }
+       
+
+   
+         function submitExam() {
+            saveAnswer();
+            showResult();
+        }
+       
+
+
+                    function showResult() {
+                        clearInterval(timerInterval);
+                        let score = 0;
+                        questions.forEach((q, i) => {
+                            if (userAnswers[i] === q.answer) score++;
+                        });
+                        
+                        const username = sessionStorage.getItem('username') || "Guest";
+                        const cls = sessionStorage.getItem('class');
+                        const sub = sessionStorage.getItem('subject');
+                        
+                        localStorage.setItem("examUser", username);
+                        localStorage.setItem("examScore", score);
+                        localStorage.setItem("totalQuestions", questions.length);
+                        localStorage.setItem("pendingClass", cls);
+                        localStorage.setItem("pendingSubject", sub);
+                        localStorage.setItem("pendingUsername", username);
+                        
+                        const examInfo = sessionStorage.getItem('examInfo') || 'TEST - RESULT (FIRST TERM)';
+                        localStorage.setItem("examInfo", examInfo);
+                        
+                        // Build the record
+                        const record = {
+                            username: username,
+                            class: cls,
+                            subject: sub,
+                            score: score,
+                            totalQuestions: questions.length,
+                            percentage: ((score / questions.length) * 100).toFixed(2) + '%',
+                            examInfo: examInfo,
+                            timestamp: new Date().toISOString()
+                        };
+                        
+                        // ------------------ 🌐 SEND TO GOOGLE SHEETS ------------------
+                        const API_URL = 'https://script.google.com/macros/s/AKfycbzW4zlbuW16fAFRcwg4ow8b6IAQEp4e2zIqLjL7zhdkkHvEDrDwwxT0PX46dwBIiXgm/exec'; // ← paste your web app URL here
+                        
+                        fetch(API_URL, {
+                            method: 'POST',
+                            mode: 'no-cors',        // required because Apps Script doesn't send CORS headers
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(record)
+                        }).catch(err => console.error('Failed to send to cloud:', err));
+                        // ---------------------------------------------------------------
+                        
+                        // (Optional) Keep local backup
+                        let records = JSON.parse(localStorage.getItem('examRecords') || '[]');
+                        records.push(record);
+                        localStorage.setItem('examRecords', JSON.stringify(records));
+                        
+                        // Download JSON (your existing code)
+                        const scoreDetails = {
+                            ...record,
+                            userAnswers: userAnswers,
+                            correctAnswers: questions.map(q => q.answer)
+                        };
+                        
+                        const blob = new Blob([JSON.stringify(scoreDetails, null, 2)], { type: 'application/json' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `exam_results_${username}_${new Date().getTime()}.json`;
+                        a.style.display = 'none';
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                        
+                        console.log(`Exam completed. Waiting for confirmation.`);
+                        alert(`Objective Exam Completed!\nYour Score: ${score} out of ${questions.length}\n\nClick OK to view your results.`);
+                        window.location.href = "results.html";
+                    }
+
+
+
+            // Add these helper functions to your exam page
+            function getExamAttempts(cls) {
+                const key = `${cls}_exam_attempts`;
+                const stored = localStorage.getItem(key);
+                return stored ? JSON.parse(stored) : {};
+            }
+
+            function saveExamAttempts(cls, data) {
+                const key = `${cls}_exam_attempts`;
+                localStorage.setItem(key, JSON.stringify(data));
+            }
+                   
+        // ================== THEORY QUESTIONS ==================
+        function displayTheoryQuestion() {
+            if (theoryQuestions.length === 0) {
+                document.getElementById('theoryQuestionText').innerText = "No theory questions available.";
+                return;
+            }
+           
+            const tq = theoryQuestions[currentTheory];
+           
+            // Display question text (without math symbol mapping for theory)
+            document.getElementById('theoryQuestionText').innerText = mapMathSymbol(`${currentTheory + 1}. ${tq.question} ${tq.marks ? `[${tq.marks} marks]` : ''}`);
+                
+            document.getElementById('theoryAnswer').value = theoryAnswers[currentTheory] || "";
+           
+            // Handle theory question image
+            const theoryImageContainer = document.getElementById('theoryImageContainer');
+            if (tq.image) {
+                theoryImageContainer.innerHTML = `
+                    <div class="theory-image-wrapper">
+                        <img src="${tq.image}" alt="Theory Question Diagram" class="theory-question-image">
+                        <div class="image-caption">${tq.imageCaption || 'Diagram for question'}</div>
+                    </div>
+                `;
+            } else {
+                theoryImageContainer.innerHTML = '';
+            }
+           
+            updateTheoryStatus();
+        }
+       
+        function updateTheoryStatus() {
+            const savedCount = theoryAnswers.filter(answer => answer.trim() !== "").length;
+            document.getElementById("theoryStatus").innerText =
+                `Question ${currentTheory + 1} of ${theoryQuestions.length} | Saved: ${savedCount}/${theoryQuestions.length}`;
+        }
+       
+        function saveTheoryAnswer() {
+            const answer = document.getElementById('theoryAnswer').value.trim();
+            theoryAnswers[currentTheory] = answer;
+            localStorage.setItem(`theoryAnswer_${currentTheory}`, answer);
+            updateTheoryStatus();
+            alert("Theory answer saved successfully!");
+        }
+       
+        function nextTheoryQuestion() {
+            if (currentTheory < theoryQuestions.length - 1) {
+                currentTheory++;
+                displayTheoryQuestion();
+            } else {
+                alert("You've reached the last theory question.");
+            }
+        }
+       
+        function prevTheoryQuestion() {
+            if (currentTheory > 0) {
+                currentTheory--;
+                displayTheoryQuestion();
+            }
+        }
+       
+        function submitTheoryExam() {
+            const savedCount = theoryAnswers.filter(answer => answer.trim() !== "").length;
+            const confirmSubmit = confirm(
+                `Theory section completed!\n\n` +
+                `You have answered ${savedCount} out of ${theoryQuestions.length} theory questions.\n\n` +
+                `Are you sure you want to submit?`
+            );
+           
+            if (confirmSubmit) {
+                alert("Theory answers submitted successfully!");
+            }
+        }
+       
+        // ================== DATE & TIME ==================
+        function updateDateTime() {
+            let now = new Date();
+            let day = now.getDate();
+            let month = now.toLocaleString('default', { month: 'long' });
+            let year = now.getFullYear();
+            let suffix = "th";
+           
+            if (day === 1 || day === 21 || day === 31) suffix = "st";
+            else if (day === 2 || day === 22) suffix = "nd";
+            else if (day === 3 || day === 23) suffix = "rd";
+           
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            let ampm = hours >= 12 ? "PM" : "AM";
+            hours = hours % 12 || 12;
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+           
+            let formattedDateTime = `${month} ${day}${suffix} ${year}, ${hours}:${minutes}:${seconds} ${ampm}`;
+            document.getElementById("datetime").innerText = formattedDateTime;
+        }
+       
+        // ================== KEYBOARD SHORTCUTS ==================
+        document.addEventListener('keydown', function (event) {
+            if (currentSection === 'objectives') {
+                const key = event.key.toUpperCase();
+               
+                // Answer selection for objectives
+                if (['A', 'B', 'C', 'D'].includes(key)) {
+                    const radio = document.querySelector(`input[name="option"][value="${key}"]`);
+                    if (radio) {
+                        radio.checked = true;
+                        saveAnswer();
+                    }
+                }
+               
+                // Navigation with arrows
+                if (event.key === 'ArrowRight') {
+                    nextQuestion();
+                } else if (event.key === 'ArrowLeft') {
+                    prevQuestion();
+                }
+            } else if (currentSection === 'theory') {
+                // Navigation for theory
+                if (event.key === 'ArrowRight') {
+                    nextTheoryQuestion();
+                } else if (event.key === 'ArrowLeft') {
+                    prevTheoryQuestion();
+                }
+               
+                // Save with Ctrl+S
+                if (event.ctrlKey && event.key === 's') {
+                    event.preventDefault();
+                    saveTheoryAnswer();
+                }
+            }
+        });
+       
+        // ================== ANTI-CHEAT & LOGOUT ==================
+        document.addEventListener('keydown', function (event) {
+            const key = event.key.toLowerCase();
+            if ((event.ctrlKey && (key === 'p' || key === 's')) && currentSection === 'objectives') {
+                event.preventDefault();
+                alert("Right-click and view source are disabled during examination.");
+                return false;
+            }
+        });
+       
+        document.addEventListener('contextmenu', (event) => {
+            event.preventDefault();
+            alert("Right-click is disabled during examination.");
+        });
+       
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I') ||
+                (e.ctrlKey && e.shiftKey && e.key === 'J') || (e.ctrlKey && e.key === 'u')) {
+                e.preventDefault();
+                alert("Developer tools are disabled during examination.");
+            }
+        });
+       
+        function logout() {
+            const confirmLogout = confirm("Are you sure you want to logout? Your progress may be lost.");
+            if (confirmLogout) {
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+</body>
+</html>
