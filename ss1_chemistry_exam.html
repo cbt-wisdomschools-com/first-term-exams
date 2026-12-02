@@ -706,124 +706,775 @@
         // ================== STATIC QUESTIONS DATA ==================
    const staticObjectivesQuestions = [
          
-          { "id": 1, "question": "Chemistry is best defined as the study of", "options": { "A": "living organisms only", "B": "matter, its composition, properties and changes", "C": "energy transformations in machines", "D": "weather and climate patterns" }, "answer": "B", "image": null },
-          { "id": 2, "question": "Which of the following is NOT a branch of chemistry?", "options": { "A": "Organic chemistry", "B": "Inorganic chemistry", "C": "Physical chemistry", "D": "Mechanical chemistry" }, "answer": "D", "image": null },
-          { "id": 3, "question": "The scientific method in chemistry involves", "options": { "A": "observation → hypothesis → experiment → theory", "B": "guessing without testing", "C": "memorizing only", "D": "ignoring experimental results" }, "answer": "A", "image": null },
-          { "id": 4, "question": "The SI unit for temperature in chemistry is", "options": { "A": "Celsius", "B": "Kelvin", "C": "Fahrenheit", "D": "Gram" }, "answer": "B", "image": null },
-          { "id": 5, "question": "One major application of chemistry in everyday life is", "options": { "A": "production of drugs and medicines", "B": "only cooking food", "C": "driving cars", "D": "playing football" }, "answer": "A", "image": null },
-          { "id": 6, "question": "Chemistry is applied in agriculture mainly for the production of", "options": { "A": "fertilizers and pesticides", "B": "books and pens", "C": "clothes only", "D": "musical instruments" }, "answer": "A", "image": null },
-          { "id": 7, "question": "A career prospect for a chemistry graduate includes working as", "options": { "A": "a pharmacist", "B": "a lawyer", "C": "a musician", "D": "a footballer" }, "answer": "A", "image": null },
-          { "id": 8, "question": "Petrochemical industries rely heavily on chemistry for the production of", "options": { "A": "plastics, fuels and synthetic fibres", "B": "food crops", "C": "wooden furniture", "D": "paper only" }, "answer": "A", "image": null },
-          { "id": 9, "question": "A physical change is one in which", "options": { "A": "a new substance is formed", "B": "no new substance is formed", "C": "energy is always absorbed", "D": "the mass changes" }, "answer": "B", "image": null },
-          { "id": 10, "question": "Which of the following is a chemical change?", "options": { "A": "Melting of ice", "B": "Boiling of water", "C": "Rusting of iron", "D": "Dissolving sugar in water" }, "answer": "C", "image": null },
-          { "id": 11, "question": "During a chemical change,", "options": { "A": "the composition of matter remains the same", "B": "new substances with different properties are formed", "C": "only the state changes", "D": "the colour never changes" }, "answer": "B", "image": null },
-          { "id": 12, "question": "An example of a reversible physical change is", "options": { "A": "burning of paper", "B": "freezing of water", "C": "rusting of nail", "D": "digestion of food" }, "answer": "B", "image": null },
-          { "id": 13, "question": "The smallest particle of an element that can take part in a chemical reaction is", "options": { "A": "molecule", "B": "atom", "C": "ion", "D": "radical" }, "answer": "B", "image": null },
-          { "id": 14, "question": "A molecule is", "options": { "A": "the smallest unit of an element", "B": "a group of atoms chemically combined together", "C": "a charged particle", "D": "the nucleus only" }, "answer": "B", "image": null },
-          { "id": 15, "question": "Dalton’s atomic theory states that atoms", "options": { "A": "can be created and destroyed", "B": "are indivisible and indestructible", "C": "have no mass", "D": "are always charged" }, "answer": "B", "image": null },
-          { "id": 16, "question": "The symbol of an atom represents", "options": { "A": "one atom of the element", "B": "one molecule only", "C": "the mass number only", "D": "the charge only" }, "answer": "A", "image": null },
-          { "id": 17, "question": "Isotopes of an element have the same", "options": { "A": "mass number", "B": "number of neutrons", "C": "atomic number (proton number)", "D": "relative atomic mass" }, "answer": "C", "image": null },
-          { "id": 18, "question": "Two isotopes of carbon are carbon-12 and carbon-14. They have the same number of", "options": { "A": "neutrons", "B": "protons", "C": "electrons in the outermost shell only", "D": "total electrons and neutrons" }, "answer": "B", "image": null },
-          { "id": 19, "question": "Isotopes differ in", "options": { "A": "chemical properties", "B": "number of protons", "C": "number of neutrons", "D": "atomic number" }, "answer": "C", "image": null },
-          { "id": 20, "question": "The existence of isotopes explains why", "options": { "A": "relative atomic mass is not always a whole number", "B": "all atoms have the same mass", "C": "elements do not combine", "D": "atoms are indivisible" }, "answer": "A", "image": null },
-          { "id": 21, "question": "Relative atomic mass (Ar) of an element is the", "options": { "A": "mass of one atom compared to 1/12 the mass of carbon-12", "B": "actual mass of the atom in grams", "C": "number of protons only", "D": "total number of electrons" }, "answer": "A", "image": null },
-          { "id": 22, "question": "The relative atomic mass is based on the", "options": { "A": "hydrogen scale", "B": "oxygen scale", "C": "carbon-12 scale", "D": "nitrogen scale" }, "answer": "C", "image": null },
-          { "id": 23, "question": "If an element has two isotopes with masses 35 and 37 in the ratio 3:1, its relative atomic mass is", "options": { "A": "35.5", "B": "36", "C": "37", "D": "72" }, "answer": "A", "image": null },
-          { "id": 24, "question": "Relative atomic mass is a", "options": { "A": "pure number without unit", "B": "mass in grams", "C": "volume in dm³", "D": "density value" }, "answer": "A", "image": null },
-          { "id": 25, "question": "Valency is the", "options": { "A": "combining power of an element or radical", "B": "number of protons", "C": "atomic number", "D": "mass number" }, "answer": "A", "image": null },
-          { "id": 26, "question": "The valency of aluminium is", "options": { "A": "1", "B": "2", "C": "3", "D": "4" }, "answer": "C", "image": null },
-          { "id": 27, "question": "Which of the following is a radical?", "options": { "A": "Na⁺", "B": "SO₄²⁻", "C": "Cl", "D": "H" }, "answer": "B", "image": null },
-          { "id": 28, "question": "The formula of magnesium sulphate is MgSO₄ because magnesium has valency", "options": { "A": "1 and sulphate radical has valency 2", "B": "2 and sulphate radical has valency 2", "C": "3 and sulphate has valency 1", "D": "4 and sulphate has valency 1" }, "answer": "B", "image": null },
-          { "id": 29, "question": "The law of conservation of mass states that", "options": { "A": "matter can be created during reactions", "B": "matter is neither created nor destroyed in a chemical reaction", "C": "mass increases during reactions", "D": "mass decreases during reactions" }, "answer": "B", "image": null },
-          { "id": 30, "question": "The law of definite proportions (constant composition) states that", "options": { "A": "a compound always contains the same elements in the same fixed ratio by mass", "B": "different compounds can have the same ratio", "C": "mass is not conserved", "D": "volume is conserved" }, "answer": "A", "image": null },
-          { "id": 31, "question": "The law of multiple proportions applies when", "options": { "A": "two elements form more than one compound", "B": "only one compound is formed", "C": "elements do not combine", "D": "gases react" }, "answer": "A", "image": null },
-          { "id": 32, "question": "In the reaction 2H₂ + O₂ → 2H₂O, the law illustrated is mainly", "options": { "A": "conservation of mass", "B": "multiple proportions only", "C": "definite proportions only", "D": "gaseous volumes" }, "answer": "A", "image": null },
-          { "id": 33, "question": "A chemical equation must be balanced to obey the law of", "options": { "A": "conservation of mass", "B": "definite proportions", "C": "multiple proportions", "D": "Avogadro" }, "answer": "A", "image": null },
-          { "id": 34, "question": "The symbol (s) after a formula in an equation means", "options": { "A": "solid", "B": "liquid", "C": "gas", "D": "aqueous" }, "answer": "A", "image": null },
-          { "id": 35, "question": "In the equation 2Mg + O₂ → 2MgO, the coefficient 2 shows", "options": { "A": "two atoms of magnesium", "B": "two moles or molecules", "C": "atomic number", "D": "valency" }, "answer": "B", "image": null },
-          { "id": 36, "question": "Which of the following equations is balanced?", "options": { "A": "H₂ + O₂ → H₂O", "B": "2H₂ + O₂ → 2H₂O", "C": "H₂ + ½O₂ → H₂O", "D": "2H₂O → H₂ + O₂" }, "answer": "B", "image": null },
-          { "id": 37, "question": "The IUPAC name for NaCl is", "options": { "A": "sodium chloride", "B": "sodium chlorate", "C": "sodium monoxide", "D": "sodium hydroxide" }, "answer": "A", "image": null },
-          { "id": 38, "question": "The correct IUPAC name for CuSO₄ is", "options": { "A": "copper(II) tetraoxosulphate(VI)", "B": "copper sulphate", "C": "copper oxide", "D": "copper sulphide" }, "answer": "A", "image": null },
-          { "id": 39, "question": "FeCl₃ is named", "options": { "A": "iron(III) chloride", "B": "iron(II) chloride", "C": "ferrous chloride", "D": "ferric oxide" }, "answer": "A", "image": null },
-          { "id": 40, "question": "The IUPAC system uses", "options": { "A": "Roman numerals for oxidation states in some compounds", "B": "only common names", "C": "Greek letters only", "D": "mass numbers" }, "answer": "A", "image": null },
-          { "id": 41, "question": "Boyle’s law states that at constant temperature, the volume of a fixed mass of gas is", "options": { "A": "directly proportional to pressure", "B": "inversely proportional to pressure", "C": "independent of pressure", "D": "proportional to temperature" }, "answer": "B", "image": null },
-          { "id": 42, "question": "Charles’ law states that at constant pressure, the volume of a gas is", "options": { "A": "inversely proportional to absolute temperature", "B": "directly proportional to absolute temperature", "C": "independent of temperature", "D": "proportional to pressure" }, "answer": "B", "image": null },
-          { "id": 43, "question": "According to the kinetic theory of matter, particles in a gas", "options": { "A": "are fixed in position", "B": "have negligible forces of attraction and move randomly at high speed", "C": "are closely packed with strong forces", "D": "have no kinetic energy" }, "answer": "B", "image": null },
-          { "id": 44, "question": "The state of matter with definite shape and volume is", "options": { "A": "solid", "B": "liquid", "C": "gas", "D": "plasma" }, "answer": "A", "image": null },
-          { "id": 45, "question": "In the general gas equation PV = nRT, R is", "options": { "A": "the molar gas constant", "B": "pressure", "C": "volume", "D": "temperature" }, "answer": "A", "image": null },
-          { "id": 46, "question": "When the temperature of a gas increases at constant pressure, its volume", "options": { "A": "decreases (Charles’ law)", "B": "increases", "C": "remains constant", "D": "becomes zero" }, "answer": "B", "image": null },
-          { "id": 47, "question": "The kinetic theory explains diffusion because gas particles", "options": { "A": "are stationary", "B": "are in continuous random motion", "C": "have fixed positions", "D": "have no energy" }, "answer": "B", "image": null },
-          { "id": 48, "question": "A liquid has", "options": { "A": "definite shape and volume", "B": "no definite shape but definite volume", "C": "neither definite shape nor volume", "D": "very strong forces only" }, "answer": "B", "image": null },
-          { "id": 49, "question": "Boyle’s law can be expressed mathematically as", "options": { "A": "P₁V₁ = P₂V₂ (at constant T)", "B": "V₁/T₁ = V₂/T₂", "C": "PV = nRT", "D": "P/T = constant" }, "answer": "A", "image": null },
-          { "id": 50, "question": "The general gas equation combines", "options": { "A": "Boyle’s, Charles’ and Avogadro’s laws", "B": "only Boyle’s law", "C": "only Charles’ law", "D": "laws of chemical combination" }, "answer": "A", "image": null }
-        
-        
-];
-
-
-        const staticTheoryQuestions = [
-      {
+          {
     "id": 1,
-    "question": "(a) Define chemistry.\n(b) Mention any three branches of chemistry and give one example of what is studied in each branch.\n(c) State two importance of the study of chemistry.",
-    "marks": 10,
+    "question": "Chemistry is defined as",
+    "options": {
+      "A": "the branch of science which deals with the composition, properties and changes of matter.",
+      "B": "a branch of science which makes physics and biology clearer.",
+      "C": "the oldest branch of science.",
+      "D": "a branch of knowledge which produces chemicals."
+    },
+    "answer": "A",
     "image": null
   },
   {
     "id": 2,
-    "question": "(a) Mention four areas where chemistry is applied in everyday life.\n(b) List three career opportunities available to someone who studies chemistry and briefly explain one of them.",
-    "marks": 10,
+    "question": "Which branch of pure chemistry deals with the study of compounds associated with non-living sources?",
+    "options": {
+      "A": "Physical chemistry",
+      "B": "Inorganic chemistry",
+      "C": "Biochemistry",
+      "D": "Organic chemistry"
+    },
+    "answer": "B",
     "image": null
   },
   {
     "id": 3,
-    "question": "(a) Distinguish between a physical change and a chemical change using four points.\n(b) Classify the following processes as either physical or chemical change:\n(i) Melting of ice\n(ii) Rusting of iron\n(iii) Boiling of water\n(iv) Burning of paper",
-    "marks": 10,
+    "question": "These are adverse effects of chemistry except",
+    "options": {
+      "A": "drug abuse.",
+      "B": "poisoning.",
+      "C": "population.",
+      "D": "pollution."
+    },
+    "answer": "C",
     "image": null
   },
   {
     "id": 4,
-    "question": "(a) Define the following: (i) Atom (ii) Molecule\n(b) State three postulates of Dalton’s Atomic Theory.\n(c) Differentiate between an atom and a molecule with one example each.",
-    "marks": 10,
+    "question": "What is the last step of the scientific method?",
+    "options": {
+      "A": "Analysing data",
+      "B": "Making observation",
+      "C": "Performing an experiment",
+      "D": "Forming a conclusion"
+    },
+    "answer": "D",
     "image": null
   },
   {
     "id": 5,
-    "question": "(a) Define isotopes.\n(b) Explain why isotopes of the same element have the same chemical properties but different physical properties.\n(c) Chlorine has two isotopes with masses 35 and 37 in the ratio 3:1. Calculate its relative atomic mass.",
-    "marks": 10,
+    "question": "Which one of the following involves knowledge of chemistry?",
+    "options": {
+      "A": "Medicine",
+      "B": "Philosophy",
+      "C": "Sociology",
+      "D": "History"
+    },
+    "answer": "A",
     "image": null
   },
   {
     "id": 6,
-    "question": "(a) Define valency and radical.\n(b) State the valency of the following: (i) Sodium (ii) Aluminium (iii) Sulphate radical (iv) Ammonium radical\n(c) Write the chemical formula for: (i) Magnesium chloride (ii) Aluminium oxide",
-    "marks": 10,
+    "question": "The branch of chemistry that deals with the study of carbon compounds is",
+    "options": {
+      "A": "inorganic chemistry.",
+      "B": "organic chemistry.",
+      "C": "physical chemistry.",
+      "D": "analytical chemistry."
+    },
+    "answer": "B",
     "image": null
   },
   {
     "id": 7,
-    "question": "(a) State the Law of Conservation of Mass and the Law of Definite Proportions.\n(b) Explain how the Law of Conservation of Mass is obeyed in the reaction: 2H₂(g) + O₂(g) → 2H₂O(l)",
-    "marks": 10,
+    "question": "A tentative explanation that can be tested by experiment is called a",
+    "options": {
+      "A": "conclusion.",
+      "B": "observation.",
+      "C": "hypothesis.",
+      "D": "result."
+    },
+    "answer": "C",
     "image": null
   },
   {
     "id": 8,
-    "question": "(a) Balance the following chemical equations:\n(i) Mg + O₂ → MgO\n(ii) Fe + Cl₂ → FeCl₃\n(b) Give the IUPAC names of the following compounds:\n(i) Na₂SO₄\n(ii) CuO\n(iii) FeCl₃",
-    "marks": 10,
+    "question": "The first step of the scientific method is",
+    "options": {
+      "A": "analysing data.",
+      "B": "forming a conclusion.",
+      "C": "performing an experiment.",
+      "D": "making observation."
+    },
+    "answer": "D",
     "image": null
   },
   {
     "id": 9,
-    "question": "(a) State Boyle’s Law and Charles’ Law.\n(b) Write the general gas equation and explain the meaning of each symbol.\n(c) A gas occupies 500 cm³ at 27°C and 760 mmHg. Calculate its volume at 0°C and the same pressure.",
-    "marks": 10,
+    "question": "The production of fertilisers and pesticides is an application of chemistry in",
+    "options": {
+      "A": "agriculture.",
+      "B": "space science.",
+      "C": "the military.",
+      "D": "forensic science."
+    },
+    "answer": "A",
     "image": null
   },
   {
     "id": 10,
-    "question": "(a) State three main assumptions of the Kinetic Theory of Matter.\n(b) Using the Kinetic Theory, explain why:\n(i) Gases have no definite shape or volume\n(ii) Solids have definite shape and volume\n(c) Arrange the three states of matter (solid, liquid, gas) in order of increasing:\n(i) kinetic energy of particles\n(ii) forces of attraction between particles",
-    "marks": 10,
+    "question": "The branch of chemistry concerned with the identification and measurement of the composition of substances is",
+    "options": {
+      "A": "organic chemistry.",
+      "B": "analytical chemistry.",
+      "C": "inorganic chemistry.",
+      "D": "physical chemistry."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 11,
+    "question": "Which of the following is not a subatomic particle?",
+    "options": {
+      "A": "Electrons",
+      "B": "Neutrons",
+      "C": "Orbitals",
+      "D": "Protons"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 12,
+    "question": "What is the mass number of an element if its atom contains 10 protons, 12 neutrons and 12 electrons?",
+    "options": {
+      "A": "32",
+      "B": "20",
+      "C": "10",
+      "D": "22"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 13,
+    "question": "The electronic configuration of an atom is 2, 8, 8, 2. The atomic number of the element is",
+    "options": {
+      "A": "20",
+      "B": "16",
+      "C": "18",
+      "D": "10"
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 14,
+    "question": "The number of electrons in the M shell (when completely filled) is",
+    "options": {
+      "A": "32",
+      "B": "18",
+      "C": "20",
+      "D": "8"
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 15,
+    "question": "An atom W has 17 electrons and 18 neutrons. Which of the following representations of the atom is correct?",
+    "options": {
+      "A": "¹⁷₁₈W",
+      "B": "¹⁸₁₇W",
+      "C": "³⁵₁₇W",
+      "D": "³⁵₁₈W"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 16,
+    "question": "The following atoms of carbon, ¹²₆C, ¹³₆C and ¹⁴₆C, can be described as",
+    "options": {
+      "A": "allotropes.",
+      "B": "isomers.",
+      "C": "isotones.",
+      "D": "isotopes."
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 17,
+    "question": "An atom X consists of 6 protons, 6 electrons and 7 neutrons. Which of the following representations of the atom is correct?",
+    "options": {
+      "A": "¹³₆X",
+      "B": "¹³₇X",
+      "C": "¹⁹₆X",
+      "D": "¹⁹₇X"
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 18,
+    "question": "Which of the following species determines the chemical properties of an atom?",
+    "options": {
+      "A": "Neutron",
+      "B": "Electron",
+      "C": "Nucleus",
+      "D": "Proton"
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 19,
+    "question": "An atomic orbital is",
+    "options": {
+      "A": "the circular path through which electrons revolve round the nucleus.",
+      "B": "the path around the nucleus through which electrons move.",
+      "C": "a region around the nucleus where electrons are most likely to be found.",
+      "D": "the path around the nucleus through which protons move."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 20,
+    "question": "Atoms are electrically neutral because they",
+    "options": {
+      "A": "do not conduct electricity.",
+      "B": "cannot be attracted by electromagnetic field.",
+      "C": "are composed of neutrons and electrons.",
+      "D": "contain equal number of protons and electrons."
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 21,
+    "question": "Particles in a solid exhibit",
+    "options": {
+      "A": "vibrational motion only.",
+      "B": "vibrational and translational motion.",
+      "C": "vibrational and random motion.",
+      "D": "random and translational motion."
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 22,
+    "question": "The atomic number of an isotope of hydrogen is equal to its mass number because it",
+    "options": {
+      "A": "has a totally filled valence shell.",
+      "B": "does not contain neutrons.",
+      "C": "has a high charge to mass ratio.",
+      "D": "exhibits isotropy."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 23,
+    "question": "The atoms ⁶⁴₂₉Cu and ⁶⁵₃₀Zn have the same number of",
+    "options": {
+      "A": "nucleons.",
+      "B": "electrons.",
+      "C": "neutrons.",
+      "D": "protons."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 24,
+    "question": "Neutral atoms of neon with atomic number 10 have the same number of electrons as",
+    "options": {
+      "A": "O²⁺",
+      "B": "Ca²⁺",
+      "C": "K⁺",
+      "D": "Mg²⁺"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 25,
+    "question": "Which of the following is an example of a chemical change?",
+    "options": {
+      "A": "Rusting of iron",
+      "B": "Dissolution of salt in water",
+      "C": "Melting of ice",
+      "D": "Separating a mixture by distillation"
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 26,
+    "question": "The nucleus of an atom contains",
+    "options": {
+      "A": "protons only.",
+      "B": "protons and neutrons.",
+      "C": "protons and electrons.",
+      "D": "neutrons only."
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 27,
+    "question": "An element Z contained 90% of ¹⁶₈Z and 10% of ¹⁸₈Z. The relative atomic mass is",
+    "options": {
+      "A": "16.0",
+      "B": "17.0",
+      "C": "16.2",
+      "D": "17.8"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 28,
+    "question": "Which of the following is a physical change?",
+    "options": {
+      "A": "Rusting of iron",
+      "B": "Burning of a candle",
+      "C": "Charring of sugar",
+      "D": "Melting of ice"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 29,
+    "question": "Isotopes of the same element differ in the number of",
+    "options": {
+      "A": "neutrons.",
+      "B": "electrons.",
+      "C": "protons.",
+      "D": "valence electrons."
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 30,
+    "question": "Which subatomic particle carries no charge?",
+    "options": {
+      "A": "Proton",
+      "B": "Neutron",
+      "C": "Electron",
+      "D": "Nucleus"
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 31,
+    "question": "The correct symbol of Lithium is",
+    "options": {
+      "A": "L",
+      "B": "lu",
+      "C": "I",
+      "D": "Li"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 32,
+    "question": "The molecular formula of a compound expresses the",
+    "options": {
+      "A": "simplest whole number ratio for the atoms of different elements.",
+      "B": "ratio of atoms of the different elements in one variable.",
+      "C": "number of atoms in one molecule of compound.",
+      "D": "number of atoms of the different elements in one molecule."
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 33,
+    "question": "In any chemical reaction, the total mass of the products is always equal to that of the reactants. This is a statement of the law of",
+    "options": {
+      "A": "conservation of mass.",
+      "B": "constant composition.",
+      "C": "multiple proportion.",
+      "D": "reciprocal proportion."
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 34,
+    "question": "A compound contains 31.91% potassium, 28.9% chlorine and the rest is oxygen. What is the chemical formula of the compound? [K = 39, Cl = 35.5, O = 16]",
+    "options": {
+      "A": "KClO4",
+      "B": "KClO3",
+      "C": "KClO2",
+      "D": "KClO"
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 35,
+    "question": "Consider the reaction represented by the equation MnO2(s) + xHCl(aq) → MnCl2(aq) + yCl2(g) + zH2O(l). The values of x, y and z are respectively",
+    "options": {
+      "A": "1, 2 and 3",
+      "B": "4, 2 and 2",
+      "C": "4, 1 and 2",
+      "D": "2, 4 and 5"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 36,
+    "question": "What is the empirical formula of a hydrocarbon containing 0.08 moles of carbon and 0.32 moles of hydrogen?",
+    "options": {
+      "A": "CH",
+      "B": "CH2",
+      "C": "CH3",
+      "D": "CH4"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 37,
+    "question": "The molecular formula of an alkane whose vapour density is 15 is [H = 1, C = 12, RMM = 2 × VD]",
+    "options": {
+      "A": "C2H6",
+      "B": "CH4",
+      "C": "C3H8",
+      "D": "C4H10"
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 38,
+    "question": "An organic compound contains 0.1888 g carbon, 0.062 g hydrogen and 0.25 g oxygen. What is the empirical formula of the compound? [H = 1, C = 12, O = 16]",
+    "options": {
+      "A": "CH2O",
+      "B": "CH4O",
+      "C": "CH3O",
+      "D": "CHO"
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 39,
+    "question": "An organic compound contains 88.89% carbon and 11.11% hydrogen. Determine the empirical formula of the compound. [H = 1.0, C = 12.0]",
+    "options": {
+      "A": "CH",
+      "B": "CH2",
+      "C": "C2H3",
+      "D": "C2H5"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 40,
+    "question": "A balanced equation is based on the law of",
+    "options": {
+      "A": "chemical equilibrium.",
+      "B": "multiple proportion.",
+      "C": "definite proportion.",
+      "D": "conservation of mass."
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 41,
+    "question": "How many electrons are present in ⁹₄Be²⁺?",
+    "options": {
+      "A": "2",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 42,
+    "question": "The mass of potassium hydroxide required to make 300.0 cm³ of 0.4 mol dm⁻³ solution is [KOH = 56.0]",
+    "options": {
+      "A": "26.88 g",
+      "B": "6.72 g",
+      "C": "13.44 g",
+      "D": "3.36 g"
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 43,
+    "question": "An element X forms the following oxides: X2O, XO and XO2. This phenomenon illustrates the law of",
+    "options": {
+      "A": "conservation of mass.",
+      "B": "definite proportion.",
+      "C": "multiple proportion.",
+      "D": "mass action."
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 44,
+    "question": "The mass of one mole of (NH4)2CO3 is [O = 16.0, N = 14.0, H = 1.0, C = 12.0]",
+    "options": {
+      "A": "66.0 g",
+      "B": "76.0 g",
+      "C": "80.0 g",
+      "D": "96.0 g"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 45,
+    "question": "A hydrocarbon contained 14.3% hydrogen. The empirical formula of the hydrocarbon would be [C = 12, H = 1]",
+    "options": {
+      "A": "CH2",
+      "B": "CH",
+      "C": "CH3",
+      "D": "CH4"
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 46,
+    "question": "An organic compound has the empirical formula CH2. If its molar mass is 42 g/mol, what is its molecular formula? [H = 1.0, C = 12.0]",
+    "options": {
+      "A": "C2H4",
+      "B": "C3H6",
+      "C": "C3H4",
+      "D": "C4H8"
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 47,
+    "question": "Analysis of a hydrocarbon shows that it contains 0.93 g of carbon per gram of the compound. The mole ratio of carbon to hydrogen in the compound is [H = 1.0, C = 12.0]",
+    "options": {
+      "A": "2 : 1",
+      "B": "1 : 2",
+      "C": "1 : 1",
+      "D": "2 : 3"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 48,
+    "question": "The law of definite proportions states that",
+    "options": {
+      "A": "matter can neither be created nor destroyed.",
+      "B": "pure samples of substances are in the same proportions by mass.",
+      "C": "chemical compounds are pure because they contain the same elements.",
+      "D": "pure samples of the same compound contain the same elements combined in the same proportion by mass."
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 49,
+    "question": "Which of the following formulae cannot be an empirical formula?",
+    "options": {
+      "A": "N2O4",
+      "B": "CH2",
+      "C": "P2O5",
+      "D": "CH"
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 50,
+    "question": "The empirical formula of a compound containing 0.067 mol Cu and 0.066 mol O is [Cu = 63.5, O = 16.0]",
+    "options": {
+      "A": "Cu2O",
+      "B": "CuO",
+      "C": "CuO2",
+      "D": "Cu2O2"
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 51,
+    "question": "If 6.5 g of magnesium ribbon reacts completely with hydrochloric acid, how many grams of hydrogen gas would be liberated? Mg(s) + 2HCl(aq) → MgCl2(aq) + H2(g) [H = 1.0, Mg = 24.0]",
+    "options": {
+      "A": "1.08 g",
+      "B": "0.70 g",
+      "C": "0.54 g",
+      "D": "1.40 g"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 52,
+    "question": "Which of the following pairs of compounds have the same molecular mass? [H = 1.0, C = 12.0, O = 16.0]",
+    "options": {
+      "A": "Ethene and ethyne",
+      "B": "Ethane and ethene",
+      "C": "Carbon(IV) oxide and ethyne",
+      "D": "Carbon(II) oxide and ethene"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 53,
+    "question": "What is the percentage by mass of hydrogen in CH3COOH? [CH3COOH = 60]",
+    "options": {
+      "A": "6.7%",
+      "B": "5.0%",
+      "C": "1.7%",
+      "D": "7.1%"
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 54,
+    "question": "An organic compound contains 72% carbon, 12% hydrogen and 16% oxygen by mass. What is the empirical formula of the compound? [H = 1.0, C = 12.0, O = 16.0]",
+    "options": {
+      "A": "C3H8O",
+      "B": "C6H12O",
+      "C": "C6H12O2",
+      "D": "C12H12O11"
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 55,
+    "question": "What is the percentage by mass of sulphur in sulphur(IV) oxide? [S = 32, O = 16]",
+    "options": {
+      "A": "66%",
+      "B": "25%",
+      "C": "50%",
+      "D": "40%"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 56,
+    "question": "A compound contains 40.0% C, 6.7% H and 53.3% O. If the relative molecular mass of the compound is 180, its molecular formula is [C = 12, H = 1, O = 16]",
+    "options": {
+      "A": "CH2O",
+      "B": "C3H6O",
+      "C": "C6H6O3",
+      "D": "C6H12O6"
+    },
+    "answer": "D",
+    "image": null
+  },
+  {
+    "id": 57,
+    "question": "Calculate the percentage by mass of nitrogen in calcium trioxonitrate(V), Ca(NO3)2. [Ca = 40, N = 14, O = 16]",
+    "options": {
+      "A": "17.1%",
+      "B": "13.1%",
+      "C": "8.5%",
+      "D": "27.6%"
+    },
+    "answer": "A",
+    "image": null
+  },
+  {
+    "id": 58,
+    "question": "The symbol for potassium is",
+    "options": {
+      "A": "P",
+      "B": "K",
+      "C": "Po",
+      "D": "Pt"
+    },
+    "answer": "B",
+    "image": null
+  },
+  {
+    "id": 59,
+    "question": "The chemical formula of calcium carbonate is",
+    "options": {
+      "A": "CaCO2",
+      "B": "Ca2CO3",
+      "C": "CaCO3",
+      "D": "Ca(CO3)2"
+    },
+    "answer": "C",
+    "image": null
+  },
+  {
+    "id": 60,
+    "question": "The valency of aluminium is",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "4",
+      "D": "3"
+    },
+    "answer": "D",
     "image": null
   }
 ];
-      
+
+
+const staticTheoryQuestions = [
+  {
+    "id": 1,
+    "question": "1a. Define chemistry.\nb. Name three branches of chemistry.\nc. Mention 5 careers in chemistry.",
+    "marks": null,
+    "image": null
+  },
+  {
+    "id": 2,
+    "question": "2a. Define Matter.\nb. Explain the terms (i) solid (ii) liquid (iii) gas.\nc. In tabular form, state 3 differences between physical change and chemical change.",
+    "marks": null,
+    "image": null
+  },
+  {
+    "id": 3,
+    "question": "3a. Name the three fundamental particles of an atom and state the charge carried by each.\nb. What is the difference between an atom and a molecule?\nc. Define (i) atomic number (ii) mass number.",
+    "marks": null,
+    "image": null
+  },
+  {
+    "id": 4,
+    "question": "4a. What are isotopes?\nb. Draw the KLMN shell for (i) Aluminum (ii) Sodium (iii) Neon.\nc. Calculate the relative atomic mass of an element Z, given that the relative abundance of ⁶⁵Z and ⁶⁷Z are 68% and 32% respectively.",
+    "marks": null,
+    "image": null
+  },
+  {
+    "id": 5,
+    "question": "5a. Calculate the molar mass of the following: (i) H₂O (ii) NaOH (iii) H₂SO₄. [H = 1, O = 16, Na = 23, S = 32]\nb. Write the percentage composition of each element in the following compounds: (i) Al₂SO₄ (ii) AgNO₃ (iii) NaOH. [Al = 27, S = 32, Ag = 108, N = 14, Na = 23, O = 16, H = 16]",
+    "marks": null,
+    "image": null
+  },
+  {
+    "id": 6,
+    "question": "6a. What is an element?\nb. Write out the first 20 elements with their symbols.",
+    "marks": null,
+    "image": null
+  },
+  {
+    "id": 7,
+    "question": "7a. Define empirical formula.\nb. A compound contains 80% carbon and 20% hydrogen by mass. Determine its empirical formula. [C = 12, H = 1]\nc. If the relative molecular mass of the compound is 30, determine its molecular formula.",
+    "marks": null,
+    "image": null
+  }
+];
+
+
 
         // ================== APPLICATION VARIABLES ==================
         let questions = [];
