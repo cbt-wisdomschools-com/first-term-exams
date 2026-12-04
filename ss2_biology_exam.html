@@ -1475,263 +1475,302 @@ const staticTheoryQuestions = [
 
 
 
-        // ================== APPLICATION VARIABLES ==================
-        let questions = [];
-        let currentQuestion = 0;
-        let userAnswers = [];
-        let theoryQuestions = [];
-        let currentTheory = 0;
-        let theoryAnswers = [];
-        let currentSection = 'objectives';
-       
-        // ================== INITIALIZATION ==================
-        window.onload = function () {
-            // Extract exam info from the page
-            const examInfoElement = document.getElementById('examInfo');
-            if (examInfoElement) {
-                const examInfoText = examInfoElement.textContent;
-                // Parse the text to extract subject and class
-                // This is a simple example - adjust based on your actual text format
-                localStorage.setItem('examSubject', 'EXAM');
-                localStorage.setItem('examClass', 'RESULT');
-            }
-            localStorage.setItem('examTerm', 'FIRST TERM 2026/2027');
-      
-             const username = sessionStorage.getItem('username');
-                const image = sessionStorage.getItem('image');
+                          // ================== APPLICATION VARIABLES ==================
+                    let questions = [];
+                    let currentQuestion = 0;
+                    let userAnswers = [];
+                    let theoryQuestions = [];
+                    let currentTheory = 0;
+                    let theoryAnswers = [];
+                    let currentSection = 'objectives';
 
-                if (!username) {
-                  window.location.href = 'index.html';
-                } else {
-                  document.getElementById('username').innerText = username;
-                  
-              
-                /*document.getElementById('userImage').src =
-              'img/' + (sessionStorage.getItem('image') || 'default_user.jpg');*/
-                }
-            document.getElementById('userImage').src = sessionStorage.getItem('image') || 'img/default_user.jpg';
-           
-            // Load static questions
-            questions = staticObjectivesQuestions;
-            theoryQuestions = staticTheoryQuestions;
-           
-            userAnswers = new Array(questions.length);
-            theoryAnswers = new Array(theoryQuestions.length).fill('');
-           
-            updateDateTime();
-            setInterval(updateDateTime, 1000);
-           
-            displayQuestion();
-            renderQuestionButtons();
-            countUserSelections();
-            updateTheoryStatus();
-        };
-       
+                    // Random visiting orders (decoupled from question array indices)
+                    let objectiveOrder = [];
+                    let theoryOrder = [];
+
+                    // ================== RANDOMIZATION FUNCTIONS ==================
+                    function shuffleArray(array) {
+                        // Fisher-Yates shuffle — returns a new copy, never mutates original
+                        const shuffled = [...array];
+                        for (let i = shuffled.length - 1; i > 0; i--) {
+                            const j = Math.floor(Math.random() * (i + 1));
+                            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                        }
+                        return shuffled;
+                    }
+
+                    function shuffleOptions(question) {
+                        const entries = Object.entries(question.options);
+                        const shuffledEntries = shuffleArray(entries);
+                        
+                        const newOptions = {};
+                        const letters = ['A', 'B', 'C', 'D'];
+                        let newAnswer = question.answer;
+                        
+                        shuffledEntries.forEach((entry, index) => {
+                            newOptions[letters[index]] = entry[1];
+                            if (entry[0] === question.answer) {
+                                newAnswer = letters[index];
+                            }
+                        });
+                        
+                        return { ...question, options: newOptions, answer: newAnswer };
+                    }
+
+                    function randomizeQuestions() {
+                        // Shuffle objective questions AND their options
+                        questions = shuffleArray(staticObjectivesQuestions).map(shuffleOptions);
+                        
+                        // Shuffle theory questions
+                        theoryQuestions = shuffleArray(staticTheoryQuestions);
+                        
+                        // Reset answer arrays
+                        userAnswers = new Array(questions.length);
+                        theoryAnswers = new Array(theoryQuestions.length).fill('');
+                        
+                        // Build randomized visiting orders so Next doesn't go 1→2→3
+                        objectiveOrder = shuffleArray([...Array(questions.length).keys()]);
+                        theoryOrder = shuffleArray([...Array(theoryQuestions.length).keys()]);
+                        
+                        // Start at the first item in the random visiting order
+                        currentQuestion = objectiveOrder[0] !== undefined ? objectiveOrder[0] : 0;
+                        currentTheory = theoryOrder[0] !== undefined ? theoryOrder[0] : 0;
+                    }
+
+                    // ================== INITIALIZATION ==================
+                    window.onload = function () {
+                        const examInfoElement = document.getElementById('examInfo');
+                        if (examInfoElement) {
+                            localStorage.setItem('examSubject', 'EXAM');
+                            localStorage.setItem('examClass', 'RESULT');
+                        }
+                        localStorage.setItem('examTerm', 'FIRST TERM 2026/2027');
+
+                        const username = sessionStorage.getItem('username');
+                        const image = sessionStorage.getItem('image');
+
+                        if (!username) {
+                            window.location.href = 'index.html';
+                        } else {
+                            document.getElementById('username').innerText = username;
+                        }
+                        document.getElementById('userImage').src = sessionStorage.getItem('image') || 'img/default_user.jpg';
+
+                        // Load and randomize questions + visiting order
+                        randomizeQuestions();
+
+                        updateDateTime();
+                        setInterval(updateDateTime, 1000);
+
+                        displayQuestion();
+                        renderQuestionButtons();
+                        countUserSelections();
+                        updateTheoryStatus();
+                    };
+
                     // ================== TIMER ==================
-                let timeLeft = 60 * 90; // 90 minutes in seconds
-                const timerEl = document.getElementById('timer');
-                const timerInterval = setInterval(() => {
-                    const hours = Math.floor(timeLeft / 3600);
-                    const minutes = Math.floor((timeLeft % 3600) / 60);
-                    const seconds = timeLeft % 60;
-                    
-                    // Build display string
-                    let display = '';
-                    if (hours > 0) {
-                        display += `${hours} Hr:`;
-                    }
-                    if (minutes > 0 || hours > 0) { // show minutes if any hour or minute >0
-                        display += `${minutes} Min: `;
-                    }
-                    display += `${seconds} Sec`;
-                    
-                    timerEl.textContent = `Time Remaining: ${display}`;
-                    timeLeft--;
-                   
-                    // Change color when time is running out (less than 5 minutes)
-                    if (timeLeft < 300) { // 5 minutes = 300 seconds
-                        timerEl.style.color = 'red';
-                        timerEl.style.animation = 'pulse 1s infinite';
-                    }
-                   
-                    if (timeLeft < 0) {
-                        clearInterval(timerInterval);
-                        alert("Time is up! Your exam will be submitted automatically.");
-                        submitExam();
-                    }
-                }, 1000);
-       
-        // ================== SECTION TOGGLE ==================
-        function showSection(section) {
-            currentSection = section;
-            // Update button states
-            document.getElementById('objectivesBtn').classList.toggle('active', section === 'objectives');
-            document.getElementById('theoryBtn').classList.toggle('active', section === 'theory');
-           
-            // Show/hide sections
-            document.getElementById('objectivesSection').style.display = section === 'objectives' ? 'block' : 'none';
-            document.getElementById('theorySection').style.display = section === 'theory' ? 'block' : 'none';
-           
-            // Update navigation
-            if (section === 'theory') {
-                displayTheoryQuestion();
-            }
-        }
-       
-        // ================== MATH SYMBOL MAPPING ==================
-        function mapMathSymbol(text) {
-            if (!text) return '';
-           
-            return text
-                .replace(/&theta;/g, 'θ')
-                .replace(/&Theta;/g, 'Θ')
-                .replace(/&pi;/g, 'π')
-                .replace(/&Pi;/g, 'Π')
-                .replace(/&alpha;/g, 'α')
-                .replace(/&beta;/g, 'β')
-                .replace(/&gamma;/g, 'γ')
-                .replace(/&delta;/g, 'δ')
-                .replace(/&epsilon;/g, 'ε')
-                .replace(/&phi;/g, 'φ')
-                .replace(/&omega;/g, 'ω')
-                .replace(/&mu;/g, 'μ')
-                .replace(/&sigma;/g, 'σ')
-                .replace(/&lambda;/g, 'λ')
-                .replace(/&radic;/g, '√')
-                .replace(/&infin;/g, '∞')
-                .replace(/&int;/g, '∫')
-                .replace(/&sum;/g, '∑')
-                .replace(/&prod;/g, '∏')
-                .replace(/&part;/g, '∂')
-                .replace(/&deg;/g, '°')
-                .replace(/&times;/g, '×')
-                .replace(/&divide;/g, '÷')
-                .replace(/&plusmn;/g, '±')
-                .replace(/&le;/g, '≤')
-                .replace(/&ge;/g, '≥')
-                .replace(/&ne;/g, '≠')
-                .replace(/&frac12;/g, '½')
-                .replace(/&frac14;/g, '¼')
-                .replace(/&frac34;/g, '¾')
-                .replace(/\^(\d+)/g, '<sup>$1</sup>')
-                .replace(/\^\(([^)]+)\)/g, '<sup>$1</sup>')
-                .replace(/_(\d+)/g, '<sub>$1</sub>')
-                .replace(/_\(([^)]+)\)/g, '<sub>$1</sub>');
-        }
-       
-        // ================== OBJECTIVES FUNCTIONS ==================
-        function saveAnswer() {
-            const selected = document.querySelector('input[name="option"]:checked');
-            if (selected) {
-                userAnswers[currentQuestion] = selected.value;
-                countUserSelections();
-            }
-        }
-       
-        function displayQuestion() {
-            if (currentQuestion >= questions.length) return;
-           
-            const q = questions[currentQuestion];
-           
-            // Apply math symbol mapping
-            const questionText = mapMathSymbol(q.question);
-            const optA = mapMathSymbol(q.options.A);
-            const optB = mapMathSymbol(q.options.B);
-            const optC = mapMathSymbol(q.options.C);
-            const optD = mapMathSymbol(q.options.D);
-           
-            // Display question and options
-            document.getElementById('questionText').innerHTML = `${currentQuestion + 1}. ${questionText}`;
-            document.getElementById('optA').innerHTML = optA;
-            document.getElementById('optB').innerHTML = optB;
-            document.getElementById('optC').innerHTML = optC;
-            document.getElementById('optD').innerHTML = optD;
-           
-            // Handle question image
-            const imageContainer = document.getElementById('questionImageContainer');
-            if (q.image) {
-                imageContainer.innerHTML = `
-                    <div class="theory-image-wrapper">
-                        <img src="${q.image}" alt="Question Diagram" class="question-image">
-                    </div>
-                `;
-            } else {
-                imageContainer.innerHTML = '';
-            }
-           
-            // Clear and set radio buttons
-            const radios = document.getElementsByName('option');
-            radios.forEach(r => r.checked = false);
-           
-            if (userAnswers[currentQuestion]) {
-                document.querySelector(`input[name="option"][value="${userAnswers[currentQuestion]}"]`).checked = true;
-            }
-           
-            highlightCurrentButton();
-        }
-       
-        function nextQuestion() {
-            saveAnswer();
-            if (currentQuestion < questions.length - 1) {
-                currentQuestion++;
-                displayQuestion();
-            }
-        }
-       
-        function prevQuestion() {
-            saveAnswer();
-            if (currentQuestion > 0) {
-                currentQuestion--;
-                displayQuestion();
-            }
-        }
-       
-        function renderQuestionButtons() {
-            const container = document.getElementById('questionButtons');
-            container.innerHTML = '';
-           
-            for (let i = 0; i < questions.length; i++) {
-                const btn = document.createElement('button');
-                btn.textContent = i + 1;
-                btn.className = 'question-btn';
-                btn.onclick = () => {
-                    saveAnswer();
-                    currentQuestion = i;
-                    displayQuestion();
-                };
-                container.appendChild(btn);
-            }
-            highlightCurrentButton();
-        }
-       
-        function highlightCurrentButton() {
-            document.querySelectorAll('.question-btn').forEach((btn, index) => {
-                const answered = userAnswers[index] !== undefined;
-                const current = index === currentQuestion;
-               
-                btn.style.backgroundColor = current ? '#5cb85c' : (answered ? '#337ab7' : '#eee');
-                btn.style.color = current || answered ? 'white' : 'black';
-                btn.style.border = current ? '2px solid #2e7d32' : '1px solid #444';
-            });
-        }
-       
-        function countUserSelections() {
-            let totalQuestions = questions.length;
-            let answeredCount = userAnswers.filter(answer => answer !== undefined).length;
-            let unansweredCount = totalQuestions - answeredCount;
-           
-            document.getElementById("answeredLabel").innerText = `Answered: ${answeredCount}/${totalQuestions}`;
-            document.getElementById("unansweredLabel").innerText = `Unanswered: ${unansweredCount}`;
-        }
-       
+                    let timeLeft = 60 * 90; // 90 minutes
+                    const timerEl = document.getElementById('timer');
+                    const timerInterval = setInterval(() => {
+                        const hours = Math.floor(timeLeft / 3600);
+                        const minutes = Math.floor((timeLeft % 3600) / 60);
+                        const seconds = timeLeft % 60;
+                        
+                        let display = '';
+                        if (hours > 0) display += `${hours} Hr:`;
+                        if (minutes > 0 || hours > 0) display += `${minutes} Min: `;
+                        display += `${seconds} Sec`;
+                        
+                        timerEl.textContent = `Time Remaining: ${display}`;
+                        timeLeft--;
+                       
+                        if (timeLeft < 300) {
+                            timerEl.style.color = 'red';
+                            timerEl.style.animation = 'pulse 1s infinite';
+                        }
+                       
+                        if (timeLeft < 0) {
+                            clearInterval(timerInterval);
+                            alert("Time is up! Your exam will be submitted automatically.");
+                            submitExam();
+                        }
+                    }, 1000);
 
-   
-         function submitExam() {
-            saveAnswer();
-            showResult();
-        }
-       
+                    // ================== SECTION TOGGLE ==================
+                    function showSection(section) {
+                        currentSection = section;
+                        document.getElementById('objectivesBtn').classList.toggle('active', section === 'objectives');
+                        document.getElementById('theoryBtn').classList.toggle('active', section === 'theory');
+                       
+                        document.getElementById('objectivesSection').style.display = section === 'objectives' ? 'block' : 'none';
+                        document.getElementById('theorySection').style.display = section === 'theory' ? 'block' : 'none';
+                       
+                        if (section === 'theory') {
+                            displayTheoryQuestion();
+                        }
+                    }
 
+                    // ================== MATH SYMBOL MAPPING ==================
+                    function mapMathSymbol(text) {
+                        if (!text) return '';
+                       
+                        return text
+                            .replace(/&theta;/g, 'θ')
+                            .replace(/&Theta;/g, 'Θ')
+                            .replace(/&pi;/g, 'π')
+                            .replace(/&Pi;/g, 'Π')
+                            .replace(/&alpha;/g, 'α')
+                            .replace(/&beta;/g, 'β')
+                            .replace(/&gamma;/g, 'γ')
+                            .replace(/&delta;/g, 'δ')
+                            .replace(/&epsilon;/g, 'ε')
+                            .replace(/&phi;/g, 'φ')
+                            .replace(/&omega;/g, 'ω')
+                            .replace(/&mu;/g, 'μ')
+                            .replace(/&sigma;/g, 'σ')
+                            .replace(/&lambda;/g, 'λ')
+                            .replace(/&radic;/g, '√')
+                            .replace(/&infin;/g, '∞')
+                            .replace(/&int;/g, '∫')
+                            .replace(/&sum;/g, '∑')
+                            .replace(/&prod;/g, '∏')
+                            .replace(/&part;/g, '∂')
+                            .replace(/&deg;/g, '°')
+                            .replace(/&times;/g, '×')
+                            .replace(/&divide;/g, '÷')
+                            .replace(/&plusmn;/g, '±')
+                            .replace(/&le;/g, '≤')
+                            .replace(/&ge;/g, '≥')
+                            .replace(/&ne;/g, '≠')
+                            .replace(/&frac12;/g, '½')
+                            .replace(/&frac14;/g, '¼')
+                            .replace(/&frac34;/g, '¾')
+                            .replace(/\^(\d+)/g, '<sup>$1</sup>')
+                            .replace(/\^\(([^)]+)\)/g, '<sup>$1</sup>')
+                            .replace(/_(\d+)/g, '<sub>$1</sub>')
+                            .replace(/_\(([^)]+)\)/g, '<sub>$1</sub>');
+                    }
+
+                    // ================== HELPERS: position in visiting order ==================
+                    function getDisplayNumber(actualIndex, order) {
+                        const pos = order.indexOf(actualIndex);
+                        return pos >= 0 ? pos + 1 : actualIndex + 1;
+                    }
+
+                    // ================== OBJECTIVES FUNCTIONS ==================
+                    function saveAnswer() {
+                        const selected = document.querySelector('input[name="option"]:checked');
+                        if (selected) {
+                            userAnswers[currentQuestion] = selected.value;
+                            countUserSelections();
+                            highlightCurrentButton();
+                        }
+                    }
+
+                    function displayQuestion() {
+                        if (currentQuestion >= questions.length) return;
+                       
+                        const q = questions[currentQuestion];
+                        const displayNumber = getDisplayNumber(currentQuestion, objectiveOrder);
+                       
+                        const questionText = mapMathSymbol(q.question);
+                        const optA = mapMathSymbol(q.options.A);
+                        const optB = mapMathSymbol(q.options.B);
+                        const optC = mapMathSymbol(q.options.C);
+                        const optD = mapMathSymbol(q.options.D);
+                       
+                        document.getElementById('questionText').innerHTML = `${displayNumber}. ${questionText}`;
+                        document.getElementById('optA').innerHTML = optA;
+                        document.getElementById('optB').innerHTML = optB;
+                        document.getElementById('optC').innerHTML = optC;
+                        document.getElementById('optD').innerHTML = optD;
+                       
+                        const imageContainer = document.getElementById('questionImageContainer');
+                        if (q.image) {
+                            imageContainer.innerHTML = `
+                                <div class="theory-image-wrapper">
+                                    <img src="${q.image}" alt="Question Diagram" class="question-image">
+                                </div>
+                            `;
+                        } else {
+                            imageContainer.innerHTML = '';
+                        }
+                       
+                        const radios = document.getElementsByName('option');
+                        radios.forEach(r => r.checked = false);
+                       
+                        if (userAnswers[currentQuestion]) {
+                            const radio = document.querySelector(`input[name="option"][value="${userAnswers[currentQuestion]}"]`);
+                            if (radio) radio.checked = true;
+                        }
+                       
+                        highlightCurrentButton();
+                    }
+
+                    function nextQuestion() {
+                        saveAnswer();
+                        const pos = objectiveOrder.indexOf(currentQuestion);
+                        if (pos < objectiveOrder.length - 1) {
+                            currentQuestion = objectiveOrder[pos + 1];
+                            displayQuestion();
+                        }
+                    }
+
+                    function prevQuestion() {
+                        saveAnswer();
+                        const pos = objectiveOrder.indexOf(currentQuestion);
+                        if (pos > 0) {
+                            currentQuestion = objectiveOrder[pos - 1];
+                            displayQuestion();
+                        }
+                    }
+
+                    function renderQuestionButtons() {
+                        const container = document.getElementById('questionButtons');
+                        container.innerHTML = '';
+                       
+                        // Render buttons in the randomized visiting order, but label them 1..N
+                        for (let i = 0; i < objectiveOrder.length; i++) {
+                            const actualIndex = objectiveOrder[i];
+                            const btn = document.createElement('button');
+                            btn.textContent = i + 1;   // display order, not array index
+                            btn.className = 'question-btn';
+                            btn.dataset.actualIndex = actualIndex;
+                            btn.onclick = () => {
+                                saveAnswer();
+                                currentQuestion = actualIndex;
+                                displayQuestion();
+                            };
+                            container.appendChild(btn);
+                        }
+                        highlightCurrentButton();
+                    }
+
+                    function highlightCurrentButton() {
+                        document.querySelectorAll('.question-btn').forEach((btn) => {
+                            const actualIndex = parseInt(btn.dataset.actualIndex, 10);
+                            const answered = userAnswers[actualIndex] !== undefined;
+                            const current = actualIndex === currentQuestion;
+                           
+                            btn.style.backgroundColor = current ? '#5cb85c' : (answered ? '#337ab7' : '#eee');
+                            btn.style.color = current || answered ? 'white' : 'black';
+                            btn.style.border = current ? '2px solid #2e7d32' : '1px solid #444';
+                        });
+                    }
+
+                    function countUserSelections() {
+                        let totalQuestions = questions.length;
+                        let answeredCount = userAnswers.filter(answer => answer !== undefined).length;
+                        let unansweredCount = totalQuestions - answeredCount;
+                       
+                        document.getElementById("answeredLabel").innerText = `Answered: ${answeredCount}/${totalQuestions}`;
+                        document.getElementById("unansweredLabel").innerText = `Unanswered: ${unansweredCount}`;
+                    }
+
+                    function submitExam() {
+                        saveAnswer();
+                        showResult();
+                    }
 
                     function showResult() {
                         clearInterval(timerInterval);
@@ -1754,7 +1793,6 @@ const staticTheoryQuestions = [
                         const examInfo = sessionStorage.getItem('examInfo') || 'TEST - RESULT (FIRST TERM)';
                         localStorage.setItem("examInfo", examInfo);
                         
-                        // Build the record
                         const record = {
                             username: username,
                             class: cls,
@@ -1767,22 +1805,20 @@ const staticTheoryQuestions = [
                         };
                         
                         // ------------------ 🌐 SEND TO GOOGLE SHEETS ------------------
-                        const API_URL = 'https://script.google.com/macros/s/AKfycbzW4zlbuW16fAFRcwg4ow8b6IAQEp4e2zIqLjL7zhdkkHvEDrDwwxT0PX46dwBIiXgm/exec'; // ← paste your web app URL here
+                        const API_URL = 'https://script.google.com/macros/s/AKfycbzW4zlbuW16fAFRcwg4ow8b6IAQEp4e2zIqLjL7zhdkkHvEDrDwwxT0PX46dwBIiXgm/exec';
                         
                         fetch(API_URL, {
                             method: 'POST',
-                            mode: 'no-cors',        // required because Apps Script doesn't send CORS headers
+                            mode: 'no-cors',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify(record)
                         }).catch(err => console.error('Failed to send to cloud:', err));
                         // ---------------------------------------------------------------
                         
-                        // (Optional) Keep local backup
                         let records = JSON.parse(localStorage.getItem('examRecords') || '[]');
                         records.push(record);
                         localStorage.setItem('examRecords', JSON.stringify(records));
                         
-                        // Download JSON (your existing code)
                         const scoreDetails = {
                             ...record,
                             userAnswers: userAnswers,
@@ -1805,182 +1841,179 @@ const staticTheoryQuestions = [
                         window.location.href = "results.html";
                     }
 
-
-
-            // Add these helper functions to your exam page
-            function getExamAttempts(cls) {
-                const key = `${cls}_exam_attempts`;
-                const stored = localStorage.getItem(key);
-                return stored ? JSON.parse(stored) : {};
-            }
-
-            function saveExamAttempts(cls, data) {
-                const key = `${cls}_exam_attempts`;
-                localStorage.setItem(key, JSON.stringify(data));
-            }
-                   
-        // ================== THEORY QUESTIONS ==================
-        function displayTheoryQuestion() {
-            if (theoryQuestions.length === 0) {
-                document.getElementById('theoryQuestionText').innerText = "No theory questions available.";
-                return;
-            }
-           
-            const tq = theoryQuestions[currentTheory];
-           
-            // Display question text (without math symbol mapping for theory)
-            document.getElementById('theoryQuestionText').innerText = mapMathSymbol(`${currentTheory + 1}. ${tq.question} ${tq.marks ? `[${tq.marks} marks]` : ''}`);
-                
-            document.getElementById('theoryAnswer').value = theoryAnswers[currentTheory] || "";
-           
-            // Handle theory question image
-            const theoryImageContainer = document.getElementById('theoryImageContainer');
-            if (tq.image) {
-                theoryImageContainer.innerHTML = `
-                    <div class="theory-image-wrapper">
-                        <img src="${tq.image}" alt="Theory Question Diagram" class="theory-question-image">
-                        <div class="image-caption">${tq.imageCaption || 'Diagram for question'}</div>
-                    </div>
-                `;
-            } else {
-                theoryImageContainer.innerHTML = '';
-            }
-           
-            updateTheoryStatus();
-        }
-       
-        function updateTheoryStatus() {
-            const savedCount = theoryAnswers.filter(answer => answer.trim() !== "").length;
-            document.getElementById("theoryStatus").innerText =
-                `Question ${currentTheory + 1} of ${theoryQuestions.length} | Saved: ${savedCount}/${theoryQuestions.length}`;
-        }
-       
-        function saveTheoryAnswer() {
-            const answer = document.getElementById('theoryAnswer').value.trim();
-            theoryAnswers[currentTheory] = answer;
-            localStorage.setItem(`theoryAnswer_${currentTheory}`, answer);
-            updateTheoryStatus();
-            alert("Theory answer saved successfully!");
-        }
-       
-        function nextTheoryQuestion() {
-            if (currentTheory < theoryQuestions.length - 1) {
-                currentTheory++;
-                displayTheoryQuestion();
-            } else {
-                alert("You've reached the last theory question.");
-            }
-        }
-       
-        function prevTheoryQuestion() {
-            if (currentTheory > 0) {
-                currentTheory--;
-                displayTheoryQuestion();
-            }
-        }
-       
-        function submitTheoryExam() {
-            const savedCount = theoryAnswers.filter(answer => answer.trim() !== "").length;
-            const confirmSubmit = confirm(
-                `Theory section completed!\n\n` +
-                `You have answered ${savedCount} out of ${theoryQuestions.length} theory questions.\n\n` +
-                `Are you sure you want to submit?`
-            );
-           
-            if (confirmSubmit) {
-                alert("Theory answers submitted successfully!");
-            }
-        }
-       
-        // ================== DATE & TIME ==================
-        function updateDateTime() {
-            let now = new Date();
-            let day = now.getDate();
-            let month = now.toLocaleString('default', { month: 'long' });
-            let year = now.getFullYear();
-            let suffix = "th";
-           
-            if (day === 1 || day === 21 || day === 31) suffix = "st";
-            else if (day === 2 || day === 22) suffix = "nd";
-            else if (day === 3 || day === 23) suffix = "rd";
-           
-            let hours = now.getHours();
-            let minutes = now.getMinutes();
-            let seconds = now.getSeconds();
-            let ampm = hours >= 12 ? "PM" : "AM";
-            hours = hours % 12 || 12;
-            minutes = minutes < 10 ? "0" + minutes : minutes;
-            seconds = seconds < 10 ? "0" + seconds : seconds;
-           
-            let formattedDateTime = `${month} ${day}${suffix} ${year}, ${hours}:${minutes}:${seconds} ${ampm}`;
-            document.getElementById("datetime").innerText = formattedDateTime;
-        }
-       
-        // ================== KEYBOARD SHORTCUTS ==================
-        document.addEventListener('keydown', function (event) {
-            if (currentSection === 'objectives') {
-                const key = event.key.toUpperCase();
-               
-                // Answer selection for objectives
-                if (['A', 'B', 'C', 'D'].includes(key)) {
-                    const radio = document.querySelector(`input[name="option"][value="${key}"]`);
-                    if (radio) {
-                        radio.checked = true;
-                        saveAnswer();
+                    // Add these helper functions to your exam page
+                    function getExamAttempts(cls) {
+                        const key = `${cls}_exam_attempts`;
+                        const stored = localStorage.getItem(key);
+                        return stored ? JSON.parse(stored) : {};
                     }
-                }
-               
-                // Navigation with arrows
-                if (event.key === 'ArrowRight') {
-                    nextQuestion();
-                } else if (event.key === 'ArrowLeft') {
-                    prevQuestion();
-                }
-            } else if (currentSection === 'theory') {
-                // Navigation for theory
-                if (event.key === 'ArrowRight') {
-                    nextTheoryQuestion();
-                } else if (event.key === 'ArrowLeft') {
-                    prevTheoryQuestion();
-                }
-               
-                // Save with Ctrl+S
-                if (event.ctrlKey && event.key === 's') {
-                    event.preventDefault();
-                    saveTheoryAnswer();
-                }
-            }
-        });
-       
-        // ================== ANTI-CHEAT & LOGOUT ==================
-        document.addEventListener('keydown', function (event) {
-            const key = event.key.toLowerCase();
-            if ((event.ctrlKey && (key === 'p' || key === 's')) && currentSection === 'objectives') {
-                event.preventDefault();
-                alert("Right-click and view source are disabled during examination.");
-                return false;
-            }
-        });
-       
-        document.addEventListener('contextmenu', (event) => {
-            event.preventDefault();
-            alert("Right-click is disabled during examination.");
-        });
-       
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I') ||
-                (e.ctrlKey && e.shiftKey && e.key === 'J') || (e.ctrlKey && e.key === 'u')) {
-                e.preventDefault();
-                alert("Developer tools are disabled during examination.");
-            }
-        });
-       
-        function logout() {
-            const confirmLogout = confirm("Are you sure you want to logout? Your progress may be lost.");
-            if (confirmLogout) {
-                window.location.href = "index.html";
-            }
-        }
-    </script>
+
+                    function saveExamAttempts(cls, data) {
+                        const key = `${cls}_exam_attempts`;
+                        localStorage.setItem(key, JSON.stringify(data));
+                    }
+
+                    // ================== THEORY QUESTIONS ==================
+                    function displayTheoryQuestion() {
+                        if (theoryQuestions.length === 0) {
+                            document.getElementById('theoryQuestionText').innerText = "No theory questions available.";
+                            return;
+                        }
+                       
+                        const tq = theoryQuestions[currentTheory];
+                        const displayNumber = getDisplayNumber(currentTheory, theoryOrder);
+                       
+                        document.getElementById('theoryQuestionText').innerText =
+                            mapMathSymbol(`${displayNumber}. ${tq.question} ${tq.marks ? `[${tq.marks} marks]` : ''}`);
+                            
+                        document.getElementById('theoryAnswer').value = theoryAnswers[currentTheory] || "";
+                       
+                        const theoryImageContainer = document.getElementById('theoryImageContainer');
+                        if (tq.image) {
+                            theoryImageContainer.innerHTML = `
+                                <div class="theory-image-wrapper">
+                                    <img src="${tq.image}" alt="Theory Question Diagram" class="theory-question-image">
+                                    <div class="image-caption">${tq.imageCaption || 'Diagram for question'}</div>
+                                </div>
+                            `;
+                        } else {
+                            theoryImageContainer.innerHTML = '';
+                        }
+                       
+                        updateTheoryStatus();
+                    }
+
+                    function updateTheoryStatus() {
+                        const savedCount = theoryAnswers.filter(answer => answer.trim() !== "").length;
+                        const displayNumber = getDisplayNumber(currentTheory, theoryOrder);
+                        document.getElementById("theoryStatus").innerText =
+                            `Question ${displayNumber} of ${theoryQuestions.length} | Saved: ${savedCount}/${theoryQuestions.length}`;
+                    }
+
+                    function saveTheoryAnswer() {
+                        const answer = document.getElementById('theoryAnswer').value.trim();
+                        theoryAnswers[currentTheory] = answer;
+                        localStorage.setItem(`theoryAnswer_${currentTheory}`, answer);
+                        updateTheoryStatus();
+                        alert("Theory answer saved successfully!");
+                    }
+
+                    function nextTheoryQuestion() {
+                        const pos = theoryOrder.indexOf(currentTheory);
+                        if (pos < theoryOrder.length - 1) {
+                            currentTheory = theoryOrder[pos + 1];
+                            displayTheoryQuestion();
+                        } else {
+                            alert("You've reached the last theory question.");
+                        }
+                    }
+
+                    function prevTheoryQuestion() {
+                        const pos = theoryOrder.indexOf(currentTheory);
+                        if (pos > 0) {
+                            currentTheory = theoryOrder[pos - 1];
+                            displayTheoryQuestion();
+                        }
+                    }
+
+                    function submitTheoryExam() {
+                        const savedCount = theoryAnswers.filter(answer => answer.trim() !== "").length;
+                        const confirmSubmit = confirm(
+                            `Theory section completed!\n\n` +
+                            `You have answered ${savedCount} out of ${theoryQuestions.length} theory questions.\n\n` +
+                            `Are you sure you want to submit?`
+                        );
+                       
+                        if (confirmSubmit) {
+                            alert("Theory answers submitted successfully!");
+                        }
+                    }
+
+                    // ================== DATE & TIME ==================
+                    function updateDateTime() {
+                        let now = new Date();
+                        let day = now.getDate();
+                        let month = now.toLocaleString('default', { month: 'long' });
+                        let year = now.getFullYear();
+                        let suffix = "th";
+                       
+                        if (day === 1 || day === 21 || day === 31) suffix = "st";
+                        else if (day === 2 || day === 22) suffix = "nd";
+                        else if (day === 3 || day === 23) suffix = "rd";
+                       
+                        let hours = now.getHours();
+                        let minutes = now.getMinutes();
+                        let seconds = now.getSeconds();
+                        let ampm = hours >= 12 ? "PM" : "AM";
+                        hours = hours % 12 || 12;
+                        minutes = minutes < 10 ? "0" + minutes : minutes;
+                        seconds = seconds < 10 ? "0" + seconds : seconds;
+                       
+                        let formattedDateTime = `${month} ${day}${suffix} ${year}, ${hours}:${minutes}:${seconds} ${ampm}`;
+                        document.getElementById("datetime").innerText = formattedDateTime;
+                    }
+
+                    // ================== KEYBOARD SHORTCUTS ==================
+                    document.addEventListener('keydown', function (event) {
+                        if (currentSection === 'objectives') {
+                            const key = event.key.toUpperCase();
+                           
+                            if (['A', 'B', 'C', 'D'].includes(key)) {
+                                const radio = document.querySelector(`input[name="option"][value="${key}"]`);
+                                if (radio) {
+                                    radio.checked = true;
+                                    saveAnswer();
+                                }
+                            }
+                           
+                            if (event.key === 'ArrowRight') {
+                                nextQuestion();
+                            } else if (event.key === 'ArrowLeft') {
+                                prevQuestion();
+                            }
+                        } else if (currentSection === 'theory') {
+                            if (event.key === 'ArrowRight') {
+                                nextTheoryQuestion();
+                            } else if (event.key === 'ArrowLeft') {
+                                prevTheoryQuestion();
+                            }
+                           
+                            if (event.ctrlKey && event.key === 's') {
+                                event.preventDefault();
+                                saveTheoryAnswer();
+                            }
+                        }
+                    });
+
+                    // ================== ANTI-CHEAT & LOGOUT ==================
+                    document.addEventListener('keydown', function (event) {
+                        const key = event.key.toLowerCase();
+                        if ((event.ctrlKey && (key === 'p' || key === 's')) && currentSection === 'objectives') {
+                            event.preventDefault();
+                            alert("Right-click and view source are disabled during examination.");
+                            return false;
+                        }
+                    });
+
+                    document.addEventListener('contextmenu', (event) => {
+                        event.preventDefault();
+                        alert("Right-click is disabled during examination.");
+                    });
+
+                    document.addEventListener('keydown', function (e) {
+                        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I') ||
+                            (e.ctrlKey && e.shiftKey && e.key === 'J') || (e.ctrlKey && e.key === 'u')) {
+                            e.preventDefault();
+                            alert("Developer tools are disabled during examination.");
+                        }
+                    });
+
+                    function logout() {
+                        const confirmLogout = confirm("Are you sure you want to logout? Your progress may be lost.");
+                        if (confirmLogout) {
+                            window.location.href = "index.html";
+                        }
+                    }
+</script>
 </body>
 </html>
